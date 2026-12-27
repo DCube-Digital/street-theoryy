@@ -1,0 +1,75 @@
+═══════════════════════════════════════════════════════════════
+        ⚡ GIT SETUP - QUICK START
+═══════════════════════════════════════════════════════════════
+
+🎯 FASTEST WAY: Run the Setup Script
+
+Option 1: Double-click this file:
+  setup-git.ps1
+
+Option 2: Right-click setup-git.ps1 → "Run with PowerShell"
+
+Option 3: In PowerShell, run:
+  .\setup-git.ps1
+
+It will ask for:
+  - Your name
+  - Your email
+  - If you want to commit
+
+That's it! ✅
+
+═══════════════════════════════════════════════════════════════
+
+🔧 MANUAL SETUP (If Script Doesn't Work)
+
+Open PowerShell in this folder and run:
+
+# Step 1: Configure Git (replace with YOUR details)
+git config user.name "Your Name"
+git config user.email "your.email@example.com"
+
+# Step 2: Verify
+git config user.name
+git config user.email
+
+# Step 3: Initialize (if needed)
+git init
+
+# Step 4: Commit all files
+git add .
+git commit -m "Initial commit - Street Theory app"
+
+✅ Done!
+
+═══════════════════════════════════════════════════════════════
+
+🌐 PUSH TO GITHUB
+
+After local setup:
+
+1. Create repo: https://github.com/new
+   Name: street-theoryy
+   
+2. Connect and push:
+   git remote add origin https://github.com/USERNAME/street-theoryy.git
+   git branch -M main
+   git push -u origin main
+
+Replace USERNAME with your GitHub username.
+
+═══════════════════════════════════════════════════════════════
+
+📝 FUTURE UPDATES
+
+When you make changes:
+
+git add .
+git commit -m "Description of what changed"
+git push
+
+═══════════════════════════════════════════════════════════════
+
+Need help? Read: GIT-SETUP.txt (detailed guide)
+
+═══════════════════════════════════════════════════════════════

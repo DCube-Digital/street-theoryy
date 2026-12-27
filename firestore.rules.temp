@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// TEMPORARY RULES TO ALLOW COUNTER CREATION
+// Use this ONLY to create the counter documents, then switch back to original rules
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // TEMPORARY: Allow any authenticated user to create counter documents with count = 0
+    match /counters/{counterId} {
+      allow get: if request.auth != null && counterId in ['customers', 'orders'];
+      
+      // TEMPORARILY RELAXED: Allow creation with count = 0 OR count = 1
+      allow create: if request.auth != null &&
+        counterId in ['customers', 'orders'] &&
+        request.resource.data.keys().hasOnly(['count', 'updatedAt']) &&
+        request.resource.data.count is int &&
+        (request.resource.data.count == 0 || request.resource.data.count == 1) &&
+        request.resource.data.count >= 0 &&
+        request.resource.data.count <= 1000000000;
+
+      allow update: if request.auth != null &&
+        resource != null &&
+        resource.data != null &&
+        counterId in ['customers', 'orders'] &&
+        request.resource.data.keys().hasOnly(['count', 'updatedAt']) &&
+        resource.data.get('count', null) is int &&
+        request.resource.data.count == resource.data.count + 1;
+      
+      allow list, delete: if false;
+    }
+    
+    // Keep all other rules from your original firestore.rules file
+    // (This is just the counter section modified)
+  }
+}

@@ -1,0 +1,125 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ============================================================
+    // HELPER FUNCTIONS
+    // ============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    
+    function isAdminOrOwner(userId) {
+      return isUser(userId) || isAdmin();
+    }
+    
+    // ============================================================
+    // USERS COLLECTION - FULL ACCESS FOR TESTING
+    // ============================================================
+    
+    match /users/{userId} {
+      allow read, write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // ADMINS COLLECTION
+    // ============================================================
+    
+    match /admins/{adminId} {
+      allow read: if true;  // Open for testing
+      allow write: if false;
+    }
+    
+    // ============================================================
+    // PRODUCTS COLLECTION - FULL READ ACCESS
+    // ============================================================
+    
+    match /products/{productId} {
+      allow read: if true;  // Anyone can read
+      allow write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // CATEGORIES COLLECTION - FULL READ ACCESS
+    // ============================================================
+    
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // ORDERS COLLECTION - FULL ACCESS FOR TESTING
+    // ============================================================
+    
+    match /orders/{orderId} {
+      allow read, write: if true;  // Open for testing - all authenticated users
+    }
+    
+    // ============================================================
+    // COUNTERS COLLECTION - FULL ACCESS FOR TESTING
+    // ============================================================
+    
+    match /counters/{counterId} {
+      allow read, write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // CARTS COLLECTION - FULL ACCESS FOR TESTING
+    // ============================================================
+    
+    match /carts/{userId} {
+      allow read, write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // CUSTOMER PROFILES COLLECTION - FULL ACCESS
+    // ============================================================
+    
+    match /customerProfiles/{userId} {
+      allow read, write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // REVIEWS COLLECTION - FULL ACCESS
+    // ============================================================
+    
+    match /reviews/{reviewId} {
+      allow read, write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // WISHLIST COLLECTION - FULL ACCESS
+    // ============================================================
+    
+    match /wishlists/{userId} {
+      allow read, write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // SITE SETTINGS COLLECTION - FULL ACCESS
+    // ============================================================
+    
+    match /siteSettings/{settingId} {
+      allow read, write: if true;  // Open for testing
+    }
+    
+    // ============================================================
+    // DEFAULT - ALLOW ALL FOR TESTING
+    // ============================================================
+    
+    match /{document=**} {
+      allow read, write: if true;  // Open for testing
+    }
+  }
+}

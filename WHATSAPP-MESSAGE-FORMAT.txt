@@ -1,0 +1,136 @@
+═══════════════════════════════════════════════════════════════
+      📱 NEW WHATSAPP MESSAGE FORMAT - PREVIEW
+═══════════════════════════════════════════════════════════════
+
+🛍️ STREET THEORY - New Order
+
+📋 Order ID: ST-ORD-000003
+📅 Date: 27 December 2024, 8:00 PM
+
+👤 Customer Details
+Name: John Doe  
+Phone: 9876543210
+Email: john@example.com
+
+📦 Order Items
+
+*1. Baggy Pants*
+   Size: L | Color: Black
+   Quantity: 2
+   Original Price: ₹1500.00
+   Discount Price: ₹1234.00
+   Subtotal: ₹2468.00
+
+*2. Oversized T-Shirt*
+   Size: XL | Color: White
+   Quantity: 1
+   Original Price: ₹999.00
+   Discount Price: ₹899.00
+   Subtotal: ₹899.00
+
+══════════════════════════════
+💰 Payment Summary
+
+Original Items Total: ₹3999.00
+Discount: -₹632.00
+Items Subtotal: ₹3367.00
+Delivery Charge: FREE
+
+*TOTAL AMOUNT: ₹3367.00*
+Payment Method: COD
+
+══════════════════════════════
+📍 Delivery Address
+
+John Doe
+9876543210
+Flat 123, ABC Apartments
+Sector 45
+Mumbai, Maharashtra
+PIN: 400001
+
+Thank you for shopping with Street Theory! 🙏
+
+═══════════════════════════════════════════════════════════════
+
+✅ WHAT'S INCLUDED:
+
+Product Details:
+  ✅ Product name in bold
+  ✅ Size and color
+  ✅ Quantity
+  ✅ Original price (before discount)
+  ✅ Discount price (what customer pays)
+  ✅ Subtotal per item
+
+Pricing Summary:
+  ✅ Original items total
+  ✅ Total discount amount
+  ✅ Items subtotal (after discount)
+  ✅ Delivery charge (FREE or amount)
+  ✅ Total amount in bold
+
+Customer Info:
+  ✅ Full name
+  ✅ Phone number
+  ✅ Email address
+
+Delivery Address:
+  ✅ Complete address
+  ✅ All fields on separate lines
+  ✅ PIN code clearly marked
+
+═══════════════════════════════════════════════════════════════
+
+🎯 KEY IMPROVEMENTS:
+
+1. Original Price Shows Value
+   - Customer sees they got a deal
+   - Admin knows original pricing
+
+2. Discount Price is Clear
+   - What customer actually paid
+   - No confusion about pricing
+
+3. Savings Calculated
+   - Shows total discount given
+   - Easy to track promotional impact
+
+4. Professional Format
+   - Clean sections
+   - Easy to read
+   - All info organized
+
+═══════════════════════════════════════════════════════════════
+
+📊 PRICING BREAKDOWN EXAMPLE:
+
+Item 1: Baggy Pants
+  Original: ₹1,500 × 2 = ₹3,000
+  Discount: ₹1,234 × 2 = ₹2,468
+  Savings: ₹266 × 2 = ₹532
+
+Item 2: T-Shirt
+  Original: ₹999 × 1 = ₹999
+  Discount: ₹899 × 1 = ₹899
+  Savings: ₹100 × 1 = ₹100
+
+Total:
+  Original Total: ₹3,999
+  Total Discount: ₹632
+  Customer Pays: ₹3,367
+  Delivery: FREE
+  Final Total: ₹3,367
+
+═══════════════════════════════════════════════════════════════
+
+🚀 TEST IT NOW:
+
+1. Add products to cart
+2. Go to checkout
+3. Place order
+4. WhatsApp will open with this exact format!
+
+URL: http://localhost:5174/
+
+═══════════════════════════════════════════════════════════════
