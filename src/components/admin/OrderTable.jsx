@@ -82,8 +82,14 @@ export default function OrderTable({
                 <th scope="row" className="py-3.5 px-4 font-mono text-xs font-semibold whitespace-nowrap border-b border-neutral-800">
                   {order.orderId}
                 </th>
-                <td className="py-3.5 px-4 font-mono text-xs font-bold text-[#D4AF37] whitespace-nowrap border-b border-neutral-800">
-                  {order.customerId || 'N/A'}
+                <td className="py-3.5 px-4 font-mono text-xs whitespace-nowrap border-b border-neutral-800">
+                  {order.customerId && order.customerId.startsWith('CUST') ? (
+                    <span className="font-bold text-[#D4AF37]">{order.customerId}</span>
+                  ) : (
+                    <span className="text-neutral-500 text-[10px]" title={order.customerId || order.customerUid}>
+                      {(order.customerId || order.customerUid || 'N/A').substring(0, 8)}...
+                    </span>
+                  )}
                 </td>
                 <td className="py-3.5 px-4 border-b border-neutral-800">
                   <p className="font-medium text-white">{order.customerName}</p>

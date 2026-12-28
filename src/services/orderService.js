@@ -564,14 +564,28 @@ export async function createWhatsAppOrder(cartItems, deliveryAddress, userProfil
 export async function getUserOrders(userId) {
   try {
     const ordersRef = collection(db, 'orders');
-    const q = query(
+    
+    // Try new field first (customerUid), fallback to old field (customerId with UID)
+    let q = query(
       ordersRef,
       where('customerUid', '==', userId),
       orderBy('createdAt', 'desc'),
       limit(50)
     );
     
-    const snapshot = await getDocs(q);
+    let snapshot = await getDocs(q);
+    
+    // If no results with customerUid, try old customerId field
+    if (snapshot.empty) {
+      q = query(
+        ordersRef,
+        where('customerId', '==', userId),
+        orderBy('createdAt', 'desc'),
+        limit(50)
+      );
+      snapshot = await getDocs(q);
+    }
+    
     const orders = [];
     
     snapshot.forEach(doc => {
@@ -615,14 +629,16 @@ export async function getOrder(orderId) {
  */
 export function subscribeToUserOrders(userId, callback) {
   const ordersRef = collection(db, 'orders');
-  const q = query(
+  
+  // Try new field first (customerUid)
+  let q = query(
     ordersRef,
     where('customerUid', '==', userId),
     orderBy('createdAt', 'desc'),
     limit(50)
   );
   
-  return onSnapshot(q, (snapshot) => {
+  let unsubscribe = onSnapshot(q, (snapshot) => {
     const orders = [];
     snapshot.forEach(doc => {
       orders.push({
@@ -630,11 +646,54 @@ export function subscribeToUserOrders(userId, callback) {
         ...doc.data(),
       });
     });
-    callback(orders);
+    
+    // If no results, try old field (customerId with UID)
+    if (orders.length === 0) {
+      unsubscribe();
+      q = query(
+        ordersRef,
+        where('customerId', '==', userId),
+        orderBy('createdAt', 'desc'),
+        limit(50)
+      );
+      unsubscribe = onSnapshot(q, (snapshot2) => {
+        const orders2 = [];
+        snapshot2.forEach(doc => {
+          orders2.push({
+            id: doc.id,
+            ...doc.data(),
+          });
+        });
+        callback(orders2);
+      }, (error) => {
+        console.error('Orders subscription error:', error);
+        callback([]);
+      });
+    } else {
+      callback(orders);
+    }
   }, (error) => {
     console.error('Orders subscription error:', error);
-    callback([]);
+    // Fallback to old field
+    q = query(
+      ordersRef,
+      where('customerId', '==', userId),
+      orderBy('createdAt', 'desc'),
+      limit(50)
+    );
+    unsubscribe = onSnapshot(q, (snapshot) => {
+      const orders = [];
+      snapshot.forEach(doc => {
+        orders.push({
+          id: doc.id,
+          ...doc.data(),
+        });
+      });
+      callback(orders);
+    });
   });
+  
+  return unsubscribe;
 }
 
 // Alias for compatibility
