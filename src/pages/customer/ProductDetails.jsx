@@ -252,13 +252,13 @@ function ProductDetailsContent({ productId }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Product Gallery (Bound to Selected Color) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="aspect-[4/3] border border-line bg-surface overflow-hidden flex items-center justify-center">
+            <div className="border border-line bg-surface overflow-hidden flex items-center justify-center h-[500px] w-full">
               {currentImage ? (
                 <img
                   src={currentImage}
                   alt={currentAlt}
                   decoding="async"
-                  className="h-full w-full object-cover object-center"
+                  className="max-w-full max-h-full object-contain"
                 />
               ) : (
                 <div className="flex flex-col items-center gap-3 text-ink-muted">
@@ -277,7 +277,7 @@ function ProductDetailsContent({ productId }) {
                     onClick={() => setActiveImageIndex(idx)}
                     aria-label={`View ${selectedColor?.colorName || ''} image ${idx + 1}`}
                     aria-current={safeImageIndex === idx ? 'true' : undefined}
-                    className={`aspect-[4/3] border overflow-hidden bg-surface cursor-pointer ${
+                    className={`h-24 border overflow-hidden bg-surface cursor-pointer flex items-center justify-center ${
                       safeImageIndex === idx
                         ? 'border-ink ring-1 ring-ink'
                         : 'border-line hover:border-ink'
@@ -288,7 +288,7 @@ function ProductDetailsContent({ productId }) {
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover"
+                      className="max-w-full max-h-full object-contain"
                     />
                   </button>
                 ))}
