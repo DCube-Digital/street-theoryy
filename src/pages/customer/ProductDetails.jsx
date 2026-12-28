@@ -252,7 +252,7 @@ function ProductDetailsContent({ productId }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Product Gallery (Bound to Selected Color) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="aspect-[3/4] border border-line bg-surface overflow-hidden flex items-center justify-center">
+            <div className="aspect-[4/3] border border-line bg-surface overflow-hidden flex items-center justify-center">
               {currentImage ? (
                 <img
                   src={currentImage}
@@ -277,7 +277,7 @@ function ProductDetailsContent({ productId }) {
                     onClick={() => setActiveImageIndex(idx)}
                     aria-label={`View ${selectedColor?.colorName || ''} image ${idx + 1}`}
                     aria-current={safeImageIndex === idx ? 'true' : undefined}
-                    className={`aspect-[3/4] border overflow-hidden bg-surface cursor-pointer ${
+                    className={`aspect-[4/3] border overflow-hidden bg-surface cursor-pointer ${
                       safeImageIndex === idx
                         ? 'border-ink ring-1 ring-ink'
                         : 'border-line hover:border-ink'
