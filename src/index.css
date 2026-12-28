@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Customer Minimalist Black & White Palette (BRD 5.1) */
-  --color-canvas: #FFFFFF;
-  --color-surface: #F5F5F5;
-  --color-ink: #000000;
-  --color-ink-muted: #666666;
-  --color-line: #E5E5E5;
-  --color-line-strong: #1A1A1A;
+  /* Customer Minimalist Black & White Palette - Dark Mode (Black Dominant) */
+  --color-canvas: #000000;
+  --color-surface: #1A1A1A;
+  --color-ink: #FFFFFF;
+  --color-ink-muted: #B5B5B5;
+  --color-line: #2A2A2A;
+  --color-line-strong: #E5E5E5;
 
   /* Admin Portal Palette */
   --color-obsidian: #080808;
@@ -22,20 +22,20 @@
 
 @layer base {
   :root {
-    color-scheme: light;
-    --st-bg-primary: #FFFFFF;
-    --st-bg-secondary: #F5F5F5;
-    --st-text-primary: #000000;
-    --st-text-muted: #666666;
-    --st-border-light: #E5E5E5;
-    --st-focus-ring: #000000;
-    --st-scrollbar-track: #F5F5F5;
-    --st-scrollbar-thumb: #B5B5B5;
+    color-scheme: dark;
+    --st-bg-primary: #000000;
+    --st-bg-secondary: #1A1A1A;
+    --st-text-primary: #FFFFFF;
+    --st-text-muted: #B5B5B5;
+    --st-border-light: #2A2A2A;
+    --st-focus-ring: #FFFFFF;
+    --st-scrollbar-track: #1A1A1A;
+    --st-scrollbar-thumb: #4A4A4A;
 
     background-color: var(--st-bg-primary);
     color: var(--st-text-primary);
     scrollbar-color: var(--st-scrollbar-thumb) var(--st-scrollbar-track);
-    accent-color: #000000;
+    accent-color: #FFFFFF;
   }
 
   html {
@@ -83,7 +83,7 @@
   }
 
   dialog::backdrop {
-    background: rgba(8, 8, 8, 0.65);
+    background: rgba(255, 255, 255, 0.15);
     overflow: hidden;
     overscroll-behavior: contain;
   }
@@ -112,8 +112,8 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --st-text-muted: #333333;
-    --st-border-light: #767676;
+    --st-text-muted: #CCCCCC;
+    --st-border-light: #898989;
   }
 }
 
