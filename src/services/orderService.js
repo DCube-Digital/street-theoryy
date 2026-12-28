@@ -262,7 +262,8 @@ export async function createOrder(cartItems, deliveryAddress, userProfile) {
         orderNumber: nextCounter,
         
         // Customer info
-        customerId: userId,
+        customerId: userProfile.customerId || `TEMP-${userId.slice(0, 8)}`, // Use friendly ID or temp
+        customerUid: userId, // Store Firebase UID for queries
         customerName: userProfile.name || deliveryAddress.fullName,
         customerEmail: userProfile.email || null,
         customerPhone: deliveryAddress.mobileNumber,
@@ -565,7 +566,7 @@ export async function getUserOrders(userId) {
     const ordersRef = collection(db, 'orders');
     const q = query(
       ordersRef,
-      where('customerId', '==', userId),
+      where('customerUid', '==', userId),
       orderBy('createdAt', 'desc'),
       limit(50)
     );
@@ -616,7 +617,7 @@ export function subscribeToUserOrders(userId, callback) {
   const ordersRef = collection(db, 'orders');
   const q = query(
     ordersRef,
-    where('customerId', '==', userId),
+    where('customerUid', '==', userId),
     orderBy('createdAt', 'desc'),
     limit(50)
   );

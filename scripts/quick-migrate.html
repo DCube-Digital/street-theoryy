@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer ID Migration</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #000;
+      color: #0f0;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { color: #0f0; }
+    button {
+      background: #0f0;
+      color: #000;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    button:hover { background: #0a0; }
+    button:disabled {
+      background: #333;
+      color: #666;
+      cursor: not-allowed;
+    }
+    #log {
+      background: #111;
+      padding: 20px;
+      border: 1px solid #0f0;
+      margin-top: 20px;
+      height: 400px;
+      overflow-y: auto;
+    }
+    .success { color: #0f0; }
+    .error { color: #f00; }
+    .info { color: #0ff; }
+  </style>
+</head>
+<body>
+  <h1>🆔 Customer ID Migration Tool</h1>
+  <p>This will generate friendly Customer IDs (CUST001, CUST002, etc.) for all users and update all orders.</p>
+  
+  <button id="startBtn" onclick="startMigration()">START MIGRATION</button>
+  
+  <div id="log"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getFirestore, collection, getDocs, doc, writeBatch } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    // Replace with your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyD7liHn9miKY7EqKMfocFSpIeQDAlAulUQ",
+      authDomain: "streettheoryy-01.firebaseapp.com",
+      projectId: "streettheoryy-01",
+      storageBucket: "streettheoryy-01.firebasestorage.app",
+      messagingSenderId: "314098545777",
+      appId: "1:314098545777:web:83c3494f81ffb1617a57d0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function log(message, type = 'info') {
+      const logDiv = document.getElementById('log');
+      const timestamp = new Date().toLocaleTimeString();
+      const className = type;
+      logDiv.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+      logDiv.scrollTop = logDiv.scrollHeight;
+      console.log(message);
+    }
+
+    window.startMigration = async function() {
+      const btn = document.getElementById('startBtn');
+      btn.disabled = true;
+      btn.textContent = 'MIGRATING...';
+
+      try {
+        log('🚀 Starting Customer ID migration...', 'success');
+        log('');
+
+        // Step 1: Get all users
+        log('📋 Step 1: Fetching all users...', 'info');
+        const usersSnapshot = await getDocs(collection(db, 'users'));
+        
+        const users = [];
+        usersSnapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (data.role !== 'admin') {
+            users.push({
+              uid: docSnap.id,
+              ...data
+            });
+          }
+        });
+        
+        log(`   Found ${users.length} customers`, 'success');
+        log('');
+
+        // Step 2: Generate Customer IDs
+        log('🔢 Step 2: Generating Customer IDs...', 'info');
+        users.sort((a, b) => {
+          const aTime = a.createdAt?.seconds || 0;
+          const bTime = b.createdAt?.seconds || 0;
+          return aTime - bTime;
+        });
+
+        const userIdMap = new Map();
+        let batch = writeBatch(db);
+        let batchCount = 0;
+
+        for (let i = 0; i < users.length; i++) {
+          const user = users[i];
+          const customerNum = String(i + 1).padStart(3, '0');
+          const customerId = `CUST${customerNum}`;
+          
+          userIdMap.set(user.uid, customerId);
+
+          if (!user.customerId) {
+            const userRef = doc(db, 'users', user.uid);
+            batch.update(userRef, { customerId });
+            batchCount++;
+            
+            log(`   ${customerId} → ${user.name || user.email}`, 'success');
+          } else {
+            log(`   ${user.customerId} → ${user.name || user.email} (already set)`, 'info');
+          }
+
+          if (batchCount >= 500) {
+            await batch.commit();
+            batch = writeBatch(db);
+            batchCount = 0;
+            log('   💾 Committed batch...', 'info');
+          }
+        }
+
+        if (batchCount > 0) {
+          await batch.commit();
+        }
+        log('   ✅ All users updated with Customer IDs', 'success');
+        log('');
+
+        // Step 3: Update orders
+        log('📦 Step 3: Updating orders with Customer IDs...', 'info');
+        const ordersSnapshot = await getDocs(collection(db, 'orders'));
+        
+        log(`   Found ${ordersSnapshot.size} orders to update`, 'info');
+
+        batch = writeBatch(db);
+        batchCount = 0;
+        let ordersUpdated = 0;
+
+        for (const orderDoc of ordersSnapshot.docs) {
+          const orderData = orderDoc.data();
+          const customerUid = orderData.customerId || orderData.userId;
+          
+          if (customerUid && userIdMap.has(customerUid)) {
+            const friendlyCustomerId = userIdMap.get(customerUid);
+            const orderRef = doc(db, 'orders', orderDoc.id);
+            
+            batch.update(orderRef, {
+              customerId: friendlyCustomerId,
+              customerUid: customerUid,
+            });
+            
+            ordersUpdated++;
+            batchCount++;
+            
+            if (batchCount % 10 === 0) {
+              log(`   Updated ${batchCount} orders...`, 'info');
+            }
+
+            if (batchCount >= 500) {
+              await batch.commit();
+              batch = writeBatch(db);
+              batchCount = 0;
+              log('   💾 Committed batch...', 'info');
+            }
+          }
+        }
+
+        if (batchCount > 0) {
+          await batch.commit();
+        }
+
+        log(`   ✅ Updated ${ordersUpdated} orders with Customer IDs`, 'success');
+        log('');
+        log('═══════════════════════════════════════', 'success');
+        log('✅ Migration completed successfully!', 'success');
+        log('═══════════════════════════════════════', 'success');
+        log(`📊 Summary:`, 'info');
+        log(`   • Users processed: ${users.length}`, 'info');
+        log(`   • Orders updated: ${ordersUpdated}`, 'info');
+        log('', 'info');
+        log('🎉 All done! Refresh your admin page to see Customer IDs.', 'success');
+        
+        btn.textContent = 'MIGRATION COMPLETE ✓';
+        btn.style.background = '#0f0';
+
+      } catch (error) {
+        log('❌ Migration failed: ' + error.message, 'error');
+        console.error(error);
+        btn.disabled = false;
+        btn.textContent = 'RETRY MIGRATION';
+      }
+    };
+  </script>
+</body>
+</html>

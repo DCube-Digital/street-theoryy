@@ -82,15 +82,15 @@ export default function OrderTable({
                 <th scope="row" className="py-3.5 px-4 font-mono text-xs font-semibold whitespace-nowrap border-b border-neutral-800">
                   {order.orderId}
                 </th>
-                <td className="py-3.5 px-4 font-mono text-xs text-neutral-300 whitespace-nowrap border-b border-neutral-800">
-                  {order.customerId || '—'}
+                <td className="py-3.5 px-4 font-mono text-xs font-bold text-[#D4AF37] whitespace-nowrap border-b border-neutral-800">
+                  {order.customerId || 'N/A'}
                 </td>
                 <td className="py-3.5 px-4 border-b border-neutral-800">
                   <p className="font-medium text-white">{order.customerName}</p>
                   <p className="text-xs text-neutral-400">{order.totalQuantity} item(s)</p>
                 </td>
-                <td className="py-3.5 px-4 font-mono text-xs text-neutral-800 whitespace-nowrap border-b border-neutral-800">
-                  {order.mobileNumber || order.phone || '—'}
+                <td className="py-3.5 px-4 font-mono text-xs text-neutral-400 whitespace-nowrap border-b border-neutral-800">
+                  {order.mobileNumber || order.phone || order.customerPhone || '—'}
                 </td>
                 <td className="py-3.5 px-4 text-xs text-neutral-300 whitespace-nowrap border-b border-neutral-800">
                   {formatTimestamp(order.createdAt)}
