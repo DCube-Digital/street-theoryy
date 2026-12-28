@@ -52,6 +52,8 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
   }
 
   body {
@@ -59,6 +61,9 @@
     min-height: 100dvh;
     background-color: var(--st-bg-primary);
     color: var(--st-text-primary);
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
+    width: 100%;
   }
 
   :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
@@ -99,6 +104,81 @@
 
 /* Modern UI Enhancements */
 @layer utilities {
+  /* Mobile-first responsive containers */
+  .container-mobile {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  @media (min-width: 640px) {
+    .container-mobile {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .container-mobile {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  
+  /* Mobile-friendly touch targets (min 44px) */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Responsive text sizes */
+  .text-responsive-sm {
+    font-size: 0.875rem;
+  }
+  
+  @media (min-width: 768px) {
+    .text-responsive-sm {
+      font-size: 1rem;
+    }
+  }
+  
+  .text-responsive-base {
+    font-size: 1rem;
+  }
+  
+  @media (min-width: 768px) {
+    .text-responsive-base {
+      font-size: 1.125rem;
+    }
+  }
+  
+  .text-responsive-lg {
+    font-size: 1.25rem;
+  }
+  
+  @media (min-width: 768px) {
+    .text-responsive-lg {
+      font-size: 1.5rem;
+    }
+  }
+  
+  /* Mobile-friendly spacing */
+  .mobile-padding {
+    padding: 1rem;
+  }
+  
+  @media (min-width: 768px) {
+    .mobile-padding {
+      padding: 1.5rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .mobile-padding {
+      padding: 2rem;
+    }
+  }
+  
   /* Glass morphism effect */
   .glass {
     background: rgba(26, 26, 26, 0.6);
@@ -129,6 +209,14 @@
   .card-hover:hover {
     transform: translateY(-4px);
     box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+  }
+  
+  /* Mobile: disable hover effects */
+  @media (hover: none) {
+    .card-hover:hover {
+      transform: none;
+      box-shadow: none;
+    }
   }
   
   /* Shimmer animation for loading */
@@ -192,6 +280,13 @@
     height: 300px;
   }
   
+  /* Mobile: disable button glow */
+  @media (hover: none) {
+    .btn-glow::before {
+      display: none;
+    }
+  }
+  
   /* Border gradient */
   .border-gradient {
     border: 1px solid transparent;
@@ -210,10 +305,28 @@
   .smooth-scroll {
     scroll-behavior: smooth;
   }
+  
+  /* Mobile table wrapper */
+  .table-mobile-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .admin-table-container {
   container-type: inline-size;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-theme {

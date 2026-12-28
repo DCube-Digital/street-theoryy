@@ -252,7 +252,7 @@ function ProductDetailsContent({ productId }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Product Gallery (Bound to Selected Color) */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="border border-line bg-surface overflow-hidden flex items-center justify-center h-[500px] w-full">
+            <div className="border border-line bg-surface overflow-hidden flex items-center justify-center h-[400px] sm:h-[500px] lg:h-[600px] w-full">
               {currentImage ? (
                 <img
                   src={currentImage}
