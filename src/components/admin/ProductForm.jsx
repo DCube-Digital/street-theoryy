@@ -397,14 +397,14 @@ export default function ProductForm({
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="product-form-heading"
-      className="border border-black bg-white p-6 space-y-8"
+      className="border border-black bg-black p-6 space-y-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-4">
         <div>
-          <p className="text-[11px] tracking-[0.2em] uppercase text-neutral-600">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-neutral-400">
             {isEditing ? `Editing Product #${productId}` : 'New Normalized Product Entry'}
           </p>
-          <h2 id="product-form-heading" className="text-lg font-medium tracking-[0.1em] uppercase text-black">
+          <h2 id="product-form-heading" className="text-lg font-medium tracking-[0.1em] uppercase text-white">
             {isEditing ? 'Edit Product, Colors & Variants' : 'Add Product'}
           </h2>
         </div>
@@ -413,7 +413,7 @@ export default function ProductForm({
           type="button"
           disabled={saving}
           onClick={onCancel}
-          className="inline-flex h-10 w-10 items-center justify-center border border-neutral-300 text-black hover:border-black cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center border border-neutral-700 text-white hover:border-black cursor-pointer"
           aria-label="Close product form"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -421,15 +421,15 @@ export default function ProductForm({
       </div>
 
       {submitError ? (
-        <div role="alert" className="border border-black bg-neutral-100 p-3.5 text-xs text-black font-medium">
+        <div role="alert" className="border border-black bg-neutral-900 p-3.5 text-xs text-white font-medium">
           {submitError}
         </div>
       ) : null}
 
       {/* Section 1: Common Product Information */}
       <section aria-labelledby="section-common-info" className="space-y-5">
-        <div className="border-b border-neutral-200 pb-2">
-          <h3 id="section-common-info" className="text-xs font-semibold tracking-[0.18em] uppercase text-black">
+        <div className="border-b border-neutral-800 pb-2">
+          <h3 id="section-common-info" className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
             1. Common Product Information
           </h3>
         </div>
@@ -438,7 +438,7 @@ export default function ProductForm({
           <div className="space-y-1.5 md:col-span-2">
             <label
               htmlFor="product-name"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Product Name <span aria-hidden="true">*</span>
             </label>
@@ -453,10 +453,10 @@ export default function ProductForm({
               value={productName}
               onChange={(e) => handleProductNameChange(e.target.value)}
               placeholder="Oversized Cotton T-Shirt"
-              className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+              className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white placeholder:text-neutral-500"
             />
             {fieldErrors.productName ? (
-              <p id="err-prod-name" className="text-xs text-black font-medium">
+              <p id="err-prod-name" className="text-xs text-white font-medium">
                 {fieldErrors.productName}
               </p>
             ) : null}
@@ -465,7 +465,7 @@ export default function ProductForm({
           <div className="space-y-1.5">
             <label
               htmlFor="product-code"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Product Code <span aria-hidden="true">*</span>
             </label>
@@ -488,15 +488,15 @@ export default function ProductForm({
                 if (fieldErrors.productCode) setFieldErrors((p) => ({ ...p, productCode: '' }));
               }}
               placeholder="OVC"
-              className="w-full min-h-12 border border-black bg-white px-3 text-sm font-mono uppercase text-black placeholder:text-neutral-500 disabled:bg-neutral-100"
+              className="w-full min-h-12 border border-black bg-black px-3 text-sm font-mono uppercase text-white placeholder:text-neutral-500 disabled:bg-neutral-900"
             />
-            <p id="help-prod-code" className="text-[11px] text-neutral-600">
+            <p id="help-prod-code" className="text-[11px] text-neutral-400">
               {hasPersistedVariants
                 ? 'Locked because SKUs have already been generated.'
                 : '2–12 uppercase chars used in SKU (e.g. ST-TSH-OVC-BLK-M).'}
             </p>
             {fieldErrors.productCode ? (
-              <p className="text-xs text-black font-medium">{fieldErrors.productCode}</p>
+              <p className="text-xs text-white font-medium">{fieldErrors.productCode}</p>
             ) : null}
           </div>
         </div>
@@ -505,7 +505,7 @@ export default function ProductForm({
           <div className="space-y-1.5">
             <label
               htmlFor="product-slug"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Product Slug
             </label>
@@ -523,14 +523,14 @@ export default function ProductForm({
                 setProductSlug(toSlug(e.target.value, ''));
               }}
               placeholder="oversized-cotton-t-shirt"
-              className="w-full min-h-12 border border-black bg-white px-3 text-xs font-mono text-black placeholder:text-neutral-500"
+              className="w-full min-h-12 border border-black bg-black px-3 text-xs font-mono text-white placeholder:text-neutral-500"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="product-category"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Category <span aria-hidden="true">*</span>
             </label>
@@ -544,7 +544,7 @@ export default function ProductForm({
                 setSelectedCategoryId(e.target.value);
                 if (fieldErrors.categoryId) setFieldErrors((p) => ({ ...p, categoryId: '' }));
               }}
-              className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black cursor-pointer"
+              className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white cursor-pointer"
             >
               <option value="">Select category...</option>
               {selectableCategories.map((cat) => (
@@ -555,14 +555,14 @@ export default function ProductForm({
               ))}
             </select>
             {fieldErrors.categoryId ? (
-              <p className="text-xs text-black font-medium">{fieldErrors.categoryId}</p>
+              <p className="text-xs text-white font-medium">{fieldErrors.categoryId}</p>
             ) : null}
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="product-fit"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Fit
             </label>
@@ -574,7 +574,7 @@ export default function ProductForm({
               value={fit}
               onChange={(e) => setFit(e.target.value)}
               placeholder="Oversized, Regular, Slim..."
-              className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+              className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white placeholder:text-neutral-500"
             />
             <datalist id="product-fit-options">
               {FIT_OPTIONS.map((opt) => (
@@ -586,7 +586,7 @@ export default function ProductForm({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <fieldset className="space-y-2">
-            <legend className="text-xs font-medium tracking-[0.16em] uppercase text-black">
+            <legend className="text-xs font-medium tracking-[0.16em] uppercase text-white">
               Gender <span aria-hidden="true">*</span>
             </legend>
             <div className="flex flex-wrap gap-3 pt-1">
@@ -598,7 +598,7 @@ export default function ProductForm({
                     htmlFor={inputId}
                     className={`inline-flex items-center gap-2 min-h-11 px-4 border cursor-pointer text-xs uppercase tracking-[0.12em] ${gender === opt
                       ? 'border-black bg-black text-white font-semibold'
-                      : 'border-black bg-white text-black hover:bg-neutral-100'
+                      : 'border-black bg-black text-white hover:bg-neutral-900'
                       }`}
                   >
                     <input
@@ -618,7 +618,7 @@ export default function ProductForm({
           </fieldset>
 
           <fieldset className="space-y-2">
-            <legend className="text-xs font-medium tracking-[0.16em] uppercase text-black">
+            <legend className="text-xs font-medium tracking-[0.16em] uppercase text-white">
               Publication Status <span aria-hidden="true">*</span>
             </legend>
             <div className="flex flex-wrap gap-3 pt-1">
@@ -630,7 +630,7 @@ export default function ProductForm({
                     htmlFor={inputId}
                     className={`inline-flex items-center gap-2 min-h-11 px-4 border cursor-pointer text-xs uppercase tracking-[0.12em] ${status === opt.value
                       ? 'border-black bg-black text-white font-semibold'
-                      : 'border-black bg-white text-black hover:bg-neutral-100'
+                      : 'border-black bg-black text-white hover:bg-neutral-900'
                       }`}
                   >
                     <input
@@ -651,9 +651,9 @@ export default function ProductForm({
               })}
             </div>
             {fieldErrors.status ? (
-              <p className="text-xs text-black font-medium">{fieldErrors.status}</p>
+              <p className="text-xs text-white font-medium">{fieldErrors.status}</p>
             ) : (
-              <p className="text-[11px] text-neutral-600">
+              <p className="text-[11px] text-neutral-400">
                 Only products with status &quot;Active&quot; appear on customer Home &amp; Shop pages.
               </p>
             )}
@@ -664,7 +664,7 @@ export default function ProductForm({
           <div className="space-y-1.5">
             <label
               htmlFor="product-material"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Material
             </label>
@@ -676,14 +676,14 @@ export default function ProductForm({
               value={material}
               onChange={(e) => setMaterial(e.target.value)}
               placeholder="e.g. 100% Heavyweight Combed Cotton (240 GSM)"
-              className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+              className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white placeholder:text-neutral-500"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="product-tags"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Search Tags (comma-separated)
             </label>
@@ -694,7 +694,7 @@ export default function ProductForm({
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
               placeholder="oversized, cotton, casual"
-              className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+              className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white placeholder:text-neutral-500"
             />
           </div>
         </div>
@@ -703,7 +703,7 @@ export default function ProductForm({
           <div className="space-y-1.5">
             <label
               htmlFor="product-description"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Product Description <span aria-hidden="true">*</span>
             </label>
@@ -720,17 +720,17 @@ export default function ProductForm({
                 if (fieldErrors.description) setFieldErrors((p) => ({ ...p, description: '' }));
               }}
               placeholder="Fabric weight, silhouette, stitching details..."
-              className="w-full border border-black bg-white p-3 text-sm text-black placeholder:text-neutral-500"
+              className="w-full border border-black bg-black p-3 text-sm text-white placeholder:text-neutral-500"
             />
             {fieldErrors.description ? (
-              <p className="text-xs text-black font-medium">{fieldErrors.description}</p>
+              <p className="text-xs text-white font-medium">{fieldErrors.description}</p>
             ) : null}
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="product-care"
-              className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
             >
               Care Instructions
             </label>
@@ -742,32 +742,32 @@ export default function ProductForm({
               value={careInstructions}
               onChange={(e) => setCareInstructions(e.target.value)}
               placeholder="Machine wash cold with similar colors. Do not bleach."
-              className="w-full border border-black bg-white p-3 text-sm text-black placeholder:text-neutral-500"
+              className="w-full border border-black bg-black p-3 text-sm text-white placeholder:text-neutral-500"
             />
           </div>
         </div>
       </section>
 
       {/* Section 2: Colors, Color-Specific Images & Variant SKUs */}
-      <section aria-labelledby="section-colors-variants" className="space-y-5 border-t border-neutral-200 pt-6">
+      <section aria-labelledby="section-colors-variants" className="space-y-5 border-t border-neutral-800 pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 id="section-colors-variants" className="text-xs font-semibold tracking-[0.18em] uppercase text-black">
+            <h3 id="section-colors-variants" className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
               2. Product Colors, Images &amp; Size Variants
             </h3>
-            <p className="text-xs text-neutral-600 mt-0.5">
+            <p className="text-xs text-neutral-400 mt-0.5">
               Each color maintains its own gallery and size variants with automatic unique SKU generation.
             </p>
           </div>
-          <span className="text-xs font-mono text-neutral-600">
+          <span className="text-xs font-mono text-neutral-400">
             {colors.length} {colors.length === 1 ? 'Color' : 'Colors'}
           </span>
         </div>
 
         {/* Add Preset or Custom Color Bar */}
-        <div className="border border-neutral-300 bg-neutral-50 p-4 space-y-3">
+        <div className="border border-neutral-700 bg-neutral-900 p-4 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-black mr-1">
+            <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-white mr-1">
               Quick Add Color:
             </span>
             {PRESET_COLOR_SWATCHES.map((swatch) => {
@@ -780,7 +780,7 @@ export default function ProductForm({
                   type="button"
                   disabled={alreadyAdded}
                   onClick={() => handleAddColor(swatch.colorName, swatch.colorCode)}
-                  className="inline-flex items-center gap-1.5 min-h-9 px-3 border border-black bg-white text-[11px] uppercase tracking-[0.1em] text-black hover:bg-neutral-100 disabled:opacity-35 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 min-h-9 px-3 border border-black bg-black text-[11px] uppercase tracking-[0.1em] text-white hover:bg-neutral-900 disabled:opacity-35 cursor-pointer"
                 >
                   <span
                     className="h-3 w-3 border border-black shrink-0"
@@ -793,9 +793,9 @@ export default function ProductForm({
             })}
           </div>
 
-          <div className="flex flex-wrap items-end gap-2 pt-2 border-t border-neutral-200">
+          <div className="flex flex-wrap items-end gap-2 pt-2 border-t border-neutral-800">
             <div className="space-y-1">
-              <label htmlFor="custom-color-name" className="block text-[11px] uppercase tracking-[0.12em] text-neutral-700">
+              <label htmlFor="custom-color-name" className="block text-[11px] uppercase tracking-[0.12em] text-neutral-300">
                 Custom Color Name
               </label>
               <input
@@ -811,12 +811,12 @@ export default function ProductForm({
                   }
                 }}
                 placeholder="e.g. Washed Slate"
-                className="min-h-10 border border-black bg-white px-3 text-xs text-black placeholder:text-neutral-500"
+                className="min-h-10 border border-black bg-black px-3 text-xs text-white placeholder:text-neutral-500"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="custom-color-hex" className="block text-[11px] uppercase tracking-[0.12em] text-neutral-700">
+              <label htmlFor="custom-color-hex" className="block text-[11px] uppercase tracking-[0.12em] text-neutral-300">
                 Hex
               </label>
               <input
@@ -824,7 +824,7 @@ export default function ProductForm({
                 type="color"
                 value={customColorHex}
                 onChange={(e) => setCustomColorHex(e.target.value)}
-                className="h-10 w-14 border border-black bg-white p-0.5 cursor-pointer"
+                className="h-10 w-14 border border-black bg-black p-0.5 cursor-pointer"
               />
             </div>
 
@@ -852,10 +852,10 @@ export default function ProductForm({
             return (
               <div
                 key={colorEntry.colorId}
-                className="border-2 border-black bg-white p-5 space-y-5"
+                className="border-2 border-black bg-black p-5 space-y-5"
               >
                 {/* Color Header Controls */}
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-neutral-200 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-neutral-800 pb-4">
                   <div className="flex flex-wrap items-center gap-3 flex-1">
                     <span
                       className="h-7 w-7 border border-black shrink-0"
@@ -865,7 +865,7 @@ export default function ProductForm({
                     <div className="space-y-1 min-w-44">
                       <label
                         htmlFor={`color-name-${colorEntry.colorId}`}
-                        className="block text-[11px] uppercase tracking-[0.12em] text-neutral-600"
+                        className="block text-[11px] uppercase tracking-[0.12em] text-neutral-400"
                       >
                         Color #{colorIdx + 1} Name *
                       </label>
@@ -877,17 +877,17 @@ export default function ProductForm({
                         onChange={(e) =>
                           updateColorField(colorEntry.colorId, { colorName: e.target.value })
                         }
-                        className="w-full min-h-10 border border-black px-2.5 text-sm font-medium text-black"
+                        className="w-full min-h-10 border border-black px-2.5 text-sm font-medium text-white"
                       />
                       {cErr.colorName ? (
-                        <p className="text-xs text-black font-medium">{cErr.colorName}</p>
+                        <p className="text-xs text-white font-medium">{cErr.colorName}</p>
                       ) : null}
                     </div>
 
                     <div className="space-y-1">
                       <label
                         htmlFor={`color-hex-${colorEntry.colorId}`}
-                        className="block text-[11px] uppercase tracking-[0.12em] text-neutral-600"
+                        className="block text-[11px] uppercase tracking-[0.12em] text-neutral-400"
                       >
                         Color Hex *
                       </label>
@@ -905,7 +905,7 @@ export default function ProductForm({
                               colorCode: e.target.value.toUpperCase(),
                             })
                           }
-                          className="h-10 w-10 border border-black bg-white p-0.5 cursor-pointer"
+                          className="h-10 w-10 border border-black bg-black p-0.5 cursor-pointer"
                         />
                         <input
                           id={`color-hex-${colorEntry.colorId}`}
@@ -917,11 +917,11 @@ export default function ProductForm({
                               colorCode: e.target.value.toUpperCase(),
                             })
                           }
-                          className="w-24 min-h-10 border border-black px-2 text-xs font-mono text-black"
+                          className="w-24 min-h-10 border border-black px-2 text-xs font-mono text-white"
                         />
                       </div>
                       {cErr.colorCode ? (
-                        <p className="text-xs text-black font-medium">{cErr.colorCode}</p>
+                        <p className="text-xs text-white font-medium">{cErr.colorCode}</p>
                       ) : null}
                     </div>
 
@@ -944,7 +944,7 @@ export default function ProductForm({
                     <button
                       type="button"
                       onClick={() => handleRemoveColor(colorEntry.colorId)}
-                      className="inline-flex items-center gap-1.5 min-h-10 border border-neutral-300 px-3 text-xs uppercase tracking-[0.12em] text-black hover:border-black cursor-pointer"
+                      className="inline-flex items-center gap-1.5 min-h-10 border border-neutral-700 px-3 text-xs uppercase tracking-[0.12em] text-white hover:border-black cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Remove Color</span>
@@ -967,9 +967,9 @@ export default function ProductForm({
                 />
 
                 {/* Size Variants Selection & Table */}
-                <div className="space-y-3 border-t border-neutral-200 pt-4">
+                <div className="space-y-3 border-t border-neutral-800 pt-4">
                   <div className="space-y-2">
-                    <span className="block text-xs font-medium tracking-[0.16em] uppercase text-black">
+                    <span className="block text-xs font-medium tracking-[0.16em] uppercase text-white">
                       Sizes &amp; Variants for {colorEntry.colorName || 'Color'}{' '}
                       <span aria-hidden="true">*</span>
                     </span>
@@ -984,7 +984,7 @@ export default function ProductForm({
                             onClick={() => toggleVariantSize(colorEntry.colorId, sz)}
                             className={`min-w-11 min-h-9 px-3 border text-xs uppercase tracking-[0.12em] cursor-pointer ${selected
                               ? 'border-black bg-black text-white font-semibold'
-                              : 'border-black bg-white text-black hover:bg-neutral-100'
+                              : 'border-black bg-black text-white hover:bg-neutral-900'
                               }`}
                           >
                             {sz}
@@ -993,14 +993,14 @@ export default function ProductForm({
                       })}
                     </div>
                     {cErr.variants ? (
-                      <p className="text-xs text-black font-medium">{cErr.variants}</p>
+                      <p className="text-xs text-white font-medium">{cErr.variants}</p>
                     ) : null}
                   </div>
 
                   {/* Quick Apply Pricing & Stock */}
                   {colorEntry.variants.length > 1 ? (
-                    <div className="flex flex-wrap items-end gap-2 border border-neutral-200 bg-neutral-50 p-3">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-black mr-2 self-center">
+                    <div className="flex flex-wrap items-end gap-2 border border-neutral-800 bg-neutral-900 p-3">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white mr-2 self-center">
                         <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Apply to all {colorEntry.colorName} sizes:</span>
                       </span>
@@ -1016,7 +1016,7 @@ export default function ProductForm({
                             [colorEntry.colorId]: { ...bulk, originalPrice: e.target.value },
                           }))
                         }
-                        className="w-28 min-h-9 border border-black bg-white px-2 text-xs text-black"
+                        className="w-28 min-h-9 border border-black bg-black px-2 text-xs text-white"
                       />
                       <input
                         type="number"
@@ -1030,7 +1030,7 @@ export default function ProductForm({
                             [colorEntry.colorId]: { ...bulk, sellingPrice: e.target.value },
                           }))
                         }
-                        className="w-28 min-h-9 border border-black bg-white px-2 text-xs text-black"
+                        className="w-28 min-h-9 border border-black bg-black px-2 text-xs text-white"
                       />
                       <input
                         type="number"
@@ -1045,12 +1045,12 @@ export default function ProductForm({
                             [colorEntry.colorId]: { ...bulk, stockQuantity: e.target.value },
                           }))
                         }
-                        className="w-24 min-h-9 border border-black bg-white px-2 text-xs text-black"
+                        className="w-24 min-h-9 border border-black bg-black px-2 text-xs text-white"
                       />
                       <button
                         type="button"
                         onClick={() => handleApplyBulkToColor(colorEntry.colorId)}
-                        className="min-h-9 border border-black bg-white px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-black hover:bg-black hover:text-white cursor-pointer"
+                        className="min-h-9 border border-black bg-black px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white hover:bg-black hover:text-white cursor-pointer"
                       >
                         Apply
                       </button>
@@ -1063,11 +1063,11 @@ export default function ProductForm({
                       tabIndex={0}
                       role="region"
                       aria-label={`${colorEntry.colorName} variant pricing and stock`}
-                      className="border border-neutral-200 overflow-x-auto"
+                      className="border border-neutral-800 overflow-x-auto"
                     >
                       <table className="w-full text-left border-collapse min-w-[680px]">
                         <thead>
-                          <tr className="border-b border-black bg-neutral-50 text-[10px] font-semibold uppercase tracking-[0.14em] text-black">
+                          <tr className="border-b border-black bg-neutral-900 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                             <th scope="col" className="py-2.5 px-3">Size</th>
                             <th scope="col" className="py-2.5 px-3">SKU</th>
                             <th scope="col" className="py-2.5 px-3">Original Price (₹) *</th>
@@ -1076,7 +1076,7 @@ export default function ProductForm({
                             <th scope="col" className="py-2.5 px-3">Active</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-neutral-200 text-xs text-black">
+                        <tbody className="divide-y divide-neutral-200 text-xs text-white">
                           {colorEntry.variants.map((variant) => {
                             const vErr =
                               cErr.variantErrors?.[variant.variantId] ||
@@ -1098,11 +1098,11 @@ export default function ProductForm({
                                 </th>
                                 <td className="py-2.5 px-3 font-mono text-[11px]">
                                   {variant.isPersisted ? (
-                                    <span className="border border-black bg-neutral-100 px-2 py-0.5">
+                                    <span className="border border-black bg-neutral-900 px-2 py-0.5">
                                       {variant.sku}
                                     </span>
                                   ) : (
-                                    <span className="text-neutral-600" title="Auto-generated atomically on save">
+                                    <span className="text-neutral-400" title="Auto-generated atomically on save">
                                       Auto: {previewSku}
                                     </span>
                                   )}
@@ -1121,10 +1121,10 @@ export default function ProductForm({
                                       })
                                     }
                                     placeholder="999"
-                                    className="w-28 min-h-9 border border-black px-2 text-xs text-black"
+                                    className="w-28 min-h-9 border border-black px-2 text-xs text-white"
                                   />
                                   {vErr.originalPrice ? (
-                                    <p className="text-[11px] text-black font-medium mt-0.5">
+                                    <p className="text-[11px] text-white font-medium mt-0.5">
                                       {vErr.originalPrice}
                                     </p>
                                   ) : null}
@@ -1143,10 +1143,10 @@ export default function ProductForm({
                                       })
                                     }
                                     placeholder="799"
-                                    className="w-28 min-h-9 border border-black px-2 text-xs text-black"
+                                    className="w-28 min-h-9 border border-black px-2 text-xs text-white"
                                   />
                                   {vErr.sellingPrice ? (
-                                    <p className="text-[11px] text-black font-medium mt-0.5">
+                                    <p className="text-[11px] text-white font-medium mt-0.5">
                                       {vErr.sellingPrice}
                                     </p>
                                   ) : null}
@@ -1164,10 +1164,10 @@ export default function ProductForm({
                                         stockQuantity: e.target.value,
                                       })
                                     }
-                                    className="w-24 min-h-9 border border-black px-2 text-xs font-mono text-black"
+                                    className="w-24 min-h-9 border border-black px-2 text-xs font-mono text-white"
                                   />
                                   {vErr.stockQuantity ? (
-                                    <p className="text-[11px] text-black font-medium mt-0.5">
+                                    <p className="text-[11px] text-white font-medium mt-0.5">
                                       {vErr.stockQuantity}
                                     </p>
                                   ) : null}
@@ -1199,12 +1199,12 @@ export default function ProductForm({
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center justify-end gap-3 border-t border-neutral-200 pt-5">
+      <div className="flex flex-wrap items-center justify-end gap-3 border-t border-neutral-800 pt-5">
         <button
           type="button"
           disabled={saving}
           onClick={onCancel}
-          className="min-h-12 border border-black bg-white px-5 text-xs font-medium tracking-[0.16em] uppercase text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+          className="min-h-12 border border-black bg-black px-5 text-xs font-medium tracking-[0.16em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
         >
           Cancel
         </button>

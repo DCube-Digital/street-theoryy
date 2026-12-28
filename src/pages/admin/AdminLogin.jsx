@@ -116,30 +116,30 @@ export default function AdminLogin() {
     <main
       id="storefront"
       tabIndex={-1}
-      className="min-h-dvh bg-white text-black flex flex-col justify-between px-4 py-8 sm:px-6 outline-none"
+      className="min-h-dvh bg-black text-white flex flex-col justify-between px-4 py-8 sm:px-6 outline-none"
     >
       <div className="mx-auto w-full max-w-md flex items-center justify-between">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 min-h-11 text-xs tracking-[0.18em] uppercase text-neutral-600 hover:text-black transition-colors"
+          className="inline-flex items-center gap-2 min-h-11 text-xs tracking-[0.18em] uppercase text-neutral-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Customer Website</span>
         </Link>
-        <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] uppercase text-neutral-600">
+        <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] uppercase text-neutral-400">
           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Restricted</span>
         </span>
       </div>
 
-      <section className="mx-auto w-full max-w-md my-10 border border-black bg-white p-6 sm:p-10 space-y-7">
+      <section className="mx-auto w-full max-w-md my-10 border border-black bg-black p-6 sm:p-10 space-y-7">
         <div className="space-y-3">
           <BrandWordmark subtitle="Administrative Portal" tone="light" />
           <div className="pt-2 space-y-2">
-            <h1 className="text-2xl font-light tracking-[0.12em] uppercase text-black">
+            <h1 className="text-2xl font-light tracking-[0.12em] uppercase text-white">
               Admin Login
             </h1>
-            <p className="text-sm text-neutral-600 leading-relaxed">
+            <p className="text-sm text-neutral-400 leading-relaxed">
               Sign in with a provisioned administrator email and password. Access requires trusted
               active admin role verification.
             </p>
@@ -151,10 +151,10 @@ export default function AdminLogin() {
         {isAuthenticated && !isAdmin ? (
           <div
             role="status"
-            className="border border-neutral-300 bg-neutral-50 p-3.5 text-xs text-neutral-700 leading-relaxed"
+            className="border border-neutral-700 bg-neutral-900 p-3.5 text-xs text-neutral-300 leading-relaxed"
           >
             Currently signed in as customer{' '}
-            <span className="font-medium text-black">{userProfile?.email}</span>. Signing in with
+            <span className="font-medium text-white">{userProfile?.email}</span>. Signing in with
             administrator credentials will switch sessions.
           </div>
         ) : null}
@@ -164,9 +164,9 @@ export default function AdminLogin() {
             ref={errorBannerRef}
             tabIndex={-1}
             role="alert"
-            className="flex items-start gap-3 border border-black bg-neutral-100 p-3.5 text-sm text-black"
+            className="flex items-start gap-3 border border-black bg-neutral-900 p-3.5 text-sm text-white"
           >
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-black" aria-hidden="true" />
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-white" aria-hidden="true" />
             <span>{displayError}</span>
           </div>
         ) : null}
@@ -175,7 +175,7 @@ export default function AdminLogin() {
           <div className="space-y-1.5">
             <label
               htmlFor="admin-email"
-              className="block text-xs font-medium tracking-[0.18em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.18em] uppercase text-white"
             >
               Admin Email <span aria-hidden="true">*</span>
             </label>
@@ -197,14 +197,14 @@ export default function AdminLogin() {
                 if (formError) setFormError('');
               }}
               placeholder="admin@streettheoryy.com"
-              className="w-full min-h-12 border border-black bg-white px-3.5 text-black placeholder:text-neutral-500"
+              className="w-full min-h-12 border border-black bg-black px-3.5 text-white placeholder:text-neutral-500"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="admin-password"
-              className="block text-xs font-medium tracking-[0.18em] uppercase text-black"
+              className="block text-xs font-medium tracking-[0.18em] uppercase text-white"
             >
               Password <span aria-hidden="true">*</span>
             </label>
@@ -224,14 +224,14 @@ export default function AdminLogin() {
                   if (formError) setFormError('');
                 }}
                 placeholder="Enter password"
-                className="w-full min-h-12 border border-black bg-white pl-3.5 pr-12 text-black placeholder:text-neutral-500"
+                className="w-full min-h-12 border border-black bg-black pl-3.5 pr-12 text-white placeholder:text-neutral-500"
               />
               <button
                 type="button"
                 aria-pressed={showPassword}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-0.5 inline-flex items-center justify-center min-h-11 min-w-11 text-neutral-600 hover:text-black cursor-pointer"
+                className="absolute right-0.5 inline-flex items-center justify-center min-h-11 min-w-11 text-neutral-400 hover:text-white cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -265,13 +265,13 @@ export default function AdminLogin() {
           monochrome
         />
 
-        <p className="border-t border-neutral-200 pt-5 text-xs text-neutral-600 leading-relaxed">
+        <p className="border-t border-neutral-800 pt-5 text-xs text-neutral-400 leading-relaxed">
           Public admin registration is disabled. Administrator sign-in via email or Google requires
           an active verified admin record in Firebase.
         </p>
       </section>
 
-      <footer className="mx-auto w-full max-w-md text-center text-[11px] tracking-[0.2em] uppercase text-neutral-600">
+      <footer className="mx-auto w-full max-w-md text-center text-[11px] tracking-[0.2em] uppercase text-neutral-400">
         STREET.THEORYY — Protected Admin Gateway
       </footer>
     </main>

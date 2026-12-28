@@ -38,7 +38,7 @@ export default function SystemSetup() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-black rounded-lg shadow-sm border border-gray-200 p-6">
       <div className="flex items-center gap-3 mb-6">
         <Settings className="w-6 h-6 text-gray-700" />
         <h2 className="text-xl font-semibold text-gray-900">System Setup</h2>
@@ -135,7 +135,7 @@ export default function SystemSetup() {
               </div>
 
               {result && result.errors.length > 0 && (
-                <div className="text-sm text-gray-700 bg-gray-50 p-3 rounded">
+                <div className="text-sm text-gray-700 bg-neutral-900 p-3 rounded">
                   <p className="font-medium mb-1">Error Details:</p>
                   {result.errors.map((err, idx) => (
                     <p key={idx} className="font-mono text-xs">
@@ -173,14 +173,14 @@ export default function SystemSetup() {
         </div>
 
         {/* Manual Setup Instructions */}
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+        <div className="bg-neutral-900 border border-gray-200 rounded-lg p-4">
           <h4 className="text-sm font-medium text-gray-900 mb-2">
             Manual Setup (Alternative)
           </h4>
           <p className="text-sm text-gray-600 mb-2">
             If automatic initialization fails, you can manually create these documents in Firebase Console:
           </p>
-          <div className="text-sm font-mono bg-white p-3 rounded border border-gray-200 space-y-2">
+          <div className="text-sm font-mono bg-black p-3 rounded border border-gray-200 space-y-2">
             <div>
               <p className="text-gray-500">Collection: counters</p>
               <p className="text-gray-900">Document ID: customers</p>

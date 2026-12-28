@@ -257,7 +257,7 @@ export default function OrdersPage() {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center justify-between gap-4 border border-black bg-neutral-100 p-3.5 text-xs text-black"
+            className="flex items-center justify-between gap-4 border border-black bg-neutral-900 p-3.5 text-xs text-white"
           >
             <span>{notice}</span>
             <button
@@ -272,7 +272,7 @@ export default function OrdersPage() {
         ) : null}
 
         {error ? (
-          <div role="alert" className="border border-black bg-neutral-100 p-4 text-xs text-black">
+          <div role="alert" className="border border-black bg-neutral-900 p-4 text-xs text-white">
             {error}
           </div>
         ) : null}
@@ -345,7 +345,7 @@ export default function OrdersPage() {
                   setCurrentPage(1);
                 }}
                 placeholder="Search Order ID, Customer ID, Name, or Mobile..."
-                className="w-full min-h-11 border border-black bg-white pl-10 pr-3 text-sm text-black placeholder:text-neutral-500"
+                className="w-full min-h-11 border border-black bg-black pl-10 pr-3 text-sm text-white placeholder:text-neutral-500"
               />
             </div>
 
@@ -360,7 +360,7 @@ export default function OrdersPage() {
                   setPaymentFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full min-h-11 border border-black bg-white px-3 text-xs uppercase tracking-[0.12em] text-black cursor-pointer"
+                className="w-full min-h-11 border border-black bg-black px-3 text-xs uppercase tracking-[0.12em] text-white cursor-pointer"
               >
                 <option value="all">All Payments</option>
                 {ADMIN_PAYMENT_STATUSES.map((ps) => (
@@ -382,7 +382,7 @@ export default function OrdersPage() {
                   setStatusFilter(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full min-h-11 border border-black bg-white px-3 text-xs uppercase tracking-[0.12em] text-black cursor-pointer"
+                className="w-full min-h-11 border border-black bg-black px-3 text-xs uppercase tracking-[0.12em] text-white cursor-pointer"
               >
                 <option value="all">All Order Statuses</option>
                 {ADMIN_ORDER_STATUSES.map((st) => (
@@ -406,7 +406,7 @@ export default function OrdersPage() {
                   setCurrentPage(1);
                 }}
                 aria-label="Filter by order date"
-                className="w-full min-h-11 border border-black bg-white px-3 text-xs text-black"
+                className="w-full min-h-11 border border-black bg-black px-3 text-xs text-white"
               />
             </div>
 
@@ -421,7 +421,7 @@ export default function OrdersPage() {
                   setDateFilter('');
                   setCurrentPage(1);
                 }}
-                className="w-full min-h-11 border border-black bg-white px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                className="w-full min-h-11 border border-black bg-black px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
               >
                 Reset
               </button>
@@ -430,16 +430,16 @@ export default function OrdersPage() {
         </search>
 
         {loading ? (
-          <div className="border border-neutral-200 bg-white p-10 text-center text-xs text-neutral-600">
+          <div className="border border-neutral-800 bg-black p-10 text-center text-xs text-neutral-400">
             Loading orders from Firestore...
           </div>
         ) : filteredOrders.length === 0 ? (
-          <div className="border border-neutral-200 bg-white p-12 text-center space-y-3">
+          <div className="border border-neutral-800 bg-black p-12 text-center space-y-3">
             <PackageCheck className="h-8 w-8 mx-auto text-neutral-500" aria-hidden="true" />
-            <h2 className="text-sm font-medium tracking-[0.14em] uppercase text-black">
+            <h2 className="text-sm font-medium tracking-[0.14em] uppercase text-white">
               No Orders Found
             </h2>
-            <p className="text-xs text-neutral-600 max-w-md mx-auto">
+            <p className="text-xs text-neutral-400 max-w-md mx-auto">
               {hasFilters
                 ? 'Try clearing search terms or filters to inspect all orders.'
                 : 'Customer orders submitted through WhatsApp checkout will appear here automatically.'}
@@ -454,7 +454,7 @@ export default function OrdersPage() {
               onViewOrder={setSelectedOrderId}
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border border-neutral-200 bg-white px-4 py-3 text-xs text-neutral-700">
+            <div className="flex flex-wrap items-center justify-between gap-4 border border-neutral-800 bg-black px-4 py-3 text-xs text-neutral-300">
               <span>
                 Showing {(safePage - 1) * ADMIN_ORDERS_PER_PAGE + 1}–
                 {Math.min(safePage * ADMIN_ORDERS_PER_PAGE, filteredOrders.length)} of{' '}
@@ -467,7 +467,7 @@ export default function OrdersPage() {
                     type="button"
                     disabled={safePage <= 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-1 min-h-9 border border-black bg-white px-3 uppercase tracking-[0.12em] text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 min-h-9 border border-black bg-black px-3 uppercase tracking-[0.12em] text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Prev</span>
@@ -479,7 +479,7 @@ export default function OrdersPage() {
                     type="button"
                     disabled={safePage >= totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                    className="inline-flex items-center gap-1 min-h-9 border border-black bg-white px-3 uppercase tracking-[0.12em] text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 min-h-9 border border-black bg-black px-3 uppercase tracking-[0.12em] text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

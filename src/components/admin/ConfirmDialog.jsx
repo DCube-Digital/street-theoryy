@@ -53,13 +53,13 @@ export default function ConfirmDialog({
       aria-labelledby={titleId}
       onClose={handleClose}
       onCancel={handleCancelEvent}
-      className="border border-black bg-white text-black shadow-2xl max-w-md"
+      className="border border-black bg-black text-white shadow-2xl max-w-md"
     >
       <div className="p-6 space-y-5">
-        <div className="flex items-start justify-between gap-4 border-b border-neutral-200 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-neutral-800 pb-4">
           <h1
             id={titleId}
-            className="text-sm font-semibold tracking-[0.16em] uppercase text-black"
+            className="text-sm font-semibold tracking-[0.16em] uppercase text-white"
           >
             {title}
           </h1>
@@ -68,13 +68,13 @@ export default function ConfirmDialog({
             disabled={busy}
             onClick={onCancel}
             aria-label="Close dialog"
-            className="inline-flex h-8 w-8 items-center justify-center border border-neutral-200 text-black hover:border-black disabled:opacity-40 cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center border border-neutral-800 text-white hover:border-black disabled:opacity-40 cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="text-sm text-neutral-700 leading-relaxed">{message}</p>
+        <p className="text-sm text-neutral-300 leading-relaxed">{message}</p>
 
         <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
           <button
@@ -83,7 +83,7 @@ export default function ConfirmDialog({
             autoFocus
             disabled={busy}
             onClick={onCancel}
-            className="min-h-10 border border-black bg-white px-4 text-xs font-medium tracking-[0.14em] uppercase text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+            className="min-h-10 border border-black bg-black px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -93,7 +93,7 @@ export default function ConfirmDialog({
               type="button"
               disabled={busy}
               onClick={onSecondaryAction}
-              className="min-h-10 border border-black bg-white px-4 text-xs font-medium tracking-[0.14em] uppercase text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+              className="min-h-10 border border-black bg-black px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
             >
               {secondaryActionLabel}
             </button>

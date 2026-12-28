@@ -194,14 +194,14 @@ export default function CategoryForm({
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="category-form-heading"
-      className="border border-black bg-white p-6 space-y-5"
+      className="border border-black bg-black p-6 space-y-5"
     >
-      <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
+      <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
         <div>
-          <p className="text-[11px] tracking-[0.2em] uppercase text-neutral-600">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-neutral-400">
             {isEditing ? `Editing ${initialCategory.categoryName || initialCategory.name}` : 'New Category'}
           </p>
-          <h2 id="category-form-heading" className="text-lg font-medium tracking-[0.1em] uppercase text-black">
+          <h2 id="category-form-heading" className="text-lg font-medium tracking-[0.1em] uppercase text-white">
             {isEditing ? 'Edit Category' : 'Add Category'}
           </h2>
         </div>
@@ -210,7 +210,7 @@ export default function CategoryForm({
           type="button"
           onClick={handleCancel}
           aria-label="Close category form"
-          className="inline-flex h-9 w-9 items-center justify-center border border-neutral-300 text-black hover:border-black cursor-pointer"
+          className="inline-flex h-9 w-9 items-center justify-center border border-neutral-700 text-white hover:border-black cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -219,7 +219,7 @@ export default function CategoryForm({
       {submitError ? (
         <div
           role="alert"
-          className="border border-black bg-neutral-100 p-3 text-xs text-black flex flex-wrap items-center justify-between gap-3"
+          className="border border-black bg-neutral-900 p-3 text-xs text-white flex flex-wrap items-center justify-between gap-3"
         >
           <span>{submitError}</span>
           {uploadFailed && imageFile ? (
@@ -227,7 +227,7 @@ export default function CategoryForm({
               type="button"
               disabled={saving}
               onClick={runCategorySubmit}
-              className="inline-flex items-center gap-1.5 border border-black bg-white px-3 py-1 text-[10px] font-medium tracking-[0.12em] uppercase text-black hover:bg-neutral-200 cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 border border-black bg-black px-3 py-1 text-[10px] font-medium tracking-[0.12em] uppercase text-white hover:bg-neutral-200 cursor-pointer shrink-0"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>Retry Upload</span>
@@ -240,7 +240,7 @@ export default function CategoryForm({
         <div className="space-y-1.5">
           <label
             htmlFor="cat-name"
-            className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+            className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
           >
             Category Name <span aria-hidden="true">*</span>
           </label>
@@ -258,10 +258,10 @@ export default function CategoryForm({
               if (fieldErrors.categoryName) setFieldErrors((p) => ({ ...p, categoryName: '' }));
             }}
             placeholder="e.g. Outerwear"
-            className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+            className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white placeholder:text-neutral-500"
           />
           {fieldErrors.categoryName ? (
-            <p id="cat-name-error" className="text-xs text-black font-medium">
+            <p id="cat-name-error" className="text-xs text-white font-medium">
               {fieldErrors.categoryName}
             </p>
           ) : null}
@@ -270,7 +270,7 @@ export default function CategoryForm({
         <div className="space-y-1.5">
           <label
             htmlFor="cat-display-order"
-            className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+            className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
           >
             Display Order
           </label>
@@ -288,10 +288,10 @@ export default function CategoryForm({
               setDisplayOrder(e.target.value);
               if (fieldErrors.displayOrder) setFieldErrors((p) => ({ ...p, displayOrder: '' }));
             }}
-            className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black"
+            className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white"
           />
           {fieldErrors.displayOrder ? (
-            <p id="cat-order-error" className="text-xs text-black font-medium">
+            <p id="cat-order-error" className="text-xs text-white font-medium">
               {fieldErrors.displayOrder}
             </p>
           ) : null}
@@ -300,7 +300,7 @@ export default function CategoryForm({
         <div className="space-y-1.5">
           <label
             htmlFor="cat-status"
-            className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+            className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
           >
             Status
           </label>
@@ -309,7 +309,7 @@ export default function CategoryForm({
             name="isActive"
             value={isActive ? 'active' : 'inactive'}
             onChange={(e) => setIsActive(e.target.value === 'active')}
-            className="w-full min-h-12 border border-black bg-white px-3 text-sm text-black cursor-pointer"
+            className="w-full min-h-12 border border-black bg-black px-3 text-sm text-white cursor-pointer"
           >
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
@@ -320,7 +320,7 @@ export default function CategoryForm({
       <div className="space-y-1.5">
         <label
           htmlFor="cat-description"
-          className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+          className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
         >
           Category Description
         </label>
@@ -335,21 +335,21 @@ export default function CategoryForm({
             if (fieldErrors.description) setFieldErrors((p) => ({ ...p, description: '' }));
           }}
           placeholder="Short description shown in storefront category navigation..."
-          className="w-full border border-black bg-white p-3 text-sm text-black placeholder:text-neutral-500"
+          className="w-full border border-black bg-black p-3 text-sm text-white placeholder:text-neutral-500"
         />
         {fieldErrors.description ? (
-          <p className="text-xs text-black font-medium">{fieldErrors.description}</p>
+          <p className="text-xs text-white font-medium">{fieldErrors.description}</p>
         ) : null}
       </div>
 
       {/* Optional Category Image */}
       <div className="space-y-2.5">
-        <span className="block text-xs font-medium tracking-[0.16em] uppercase text-black">
+        <span className="block text-xs font-medium tracking-[0.16em] uppercase text-white">
           Category Image (Optional)
         </span>
         <div className="flex flex-wrap items-center gap-4">
           {previewUrl ? (
-            <div className="relative h-24 w-24 border border-black bg-neutral-100 overflow-hidden">
+            <div className="relative h-24 w-24 border border-black bg-neutral-900 overflow-hidden">
               <img src={previewUrl} alt="Category preview" className="h-full w-full object-cover" />
             </div>
           ) : null}
@@ -359,7 +359,7 @@ export default function CategoryForm({
               type="button"
               disabled={saving}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 min-h-11 border border-black bg-white px-4 text-xs font-medium tracking-[0.14em] uppercase text-black hover:bg-neutral-100 cursor-pointer"
+              className="inline-flex items-center gap-2 min-h-11 border border-black bg-black px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 cursor-pointer"
             >
               <ImagePlus className="h-4 w-4" aria-hidden="true" />
               <span>{previewUrl ? 'Replace Image' : 'Upload Image'}</span>
@@ -370,7 +370,7 @@ export default function CategoryForm({
                 type="button"
                 disabled={saving}
                 onClick={handleRemoveImage}
-                className="inline-flex items-center gap-1.5 min-h-11 border border-neutral-300 bg-white px-3 text-xs uppercase tracking-[0.12em] text-black hover:border-black cursor-pointer"
+                className="inline-flex items-center gap-1.5 min-h-11 border border-neutral-700 bg-black px-3 text-xs uppercase tracking-[0.12em] text-white hover:border-black cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Remove</span>
@@ -390,7 +390,7 @@ export default function CategoryForm({
         <div className="space-y-1 max-w-md">
           <label
             htmlFor="cat-image-url"
-            className="block text-[11px] tracking-[0.14em] uppercase text-neutral-600"
+            className="block text-[11px] tracking-[0.14em] uppercase text-neutral-400"
           >
             Or Paste Image URL (Free Plan Alternative)
           </label>
@@ -405,13 +405,13 @@ export default function CategoryForm({
             value={imageUrlText}
             onChange={(e) => handleImageUrlInput(e.target.value)}
             placeholder="https://..."
-            className="w-full min-h-11 border border-black bg-white px-3 text-xs text-black placeholder:text-neutral-500"
+            className="w-full min-h-11 border border-black bg-black px-3 text-xs text-white placeholder:text-neutral-500"
           />
         </div>
 
         {saving && imageFile ? (
-          <div className="border border-black bg-neutral-50 p-3 max-w-md space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-black">
+          <div className="border border-black bg-neutral-900 p-3 max-w-md space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-white">
               <span>Uploading category image...</span>
               <span className="font-mono">{uploadProgress}%</span>
             </div>
@@ -423,14 +423,14 @@ export default function CategoryForm({
             </div>
           </div>
         ) : null}
-        {fieldErrors.image ? <p className="text-xs text-black font-medium">{fieldErrors.image}</p> : null}
+        {fieldErrors.image ? <p className="text-xs text-white font-medium">{fieldErrors.image}</p> : null}
       </div>
 
-      <div className="flex justify-end gap-3 border-t border-neutral-200 pt-4">
+      <div className="flex justify-end gap-3 border-t border-neutral-800 pt-4">
         <button
           type="button"
           onClick={handleCancel}
-          className="min-h-11 border border-black bg-white px-5 text-xs font-medium tracking-[0.14em] uppercase text-black hover:bg-neutral-100 cursor-pointer"
+          className="min-h-11 border border-black bg-black px-5 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 cursor-pointer"
         >
           Cancel
         </button>

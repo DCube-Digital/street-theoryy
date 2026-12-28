@@ -233,7 +233,7 @@ export default function ProductsPage() {
         {notice ? (
           <div
             role="status"
-            className="flex items-center justify-between gap-4 border border-black bg-neutral-100 p-3.5 text-xs text-black"
+            className="flex items-center justify-between gap-4 border border-black bg-neutral-900 p-3.5 text-xs text-white"
           >
             <span>{notice}</span>
             <button
@@ -248,7 +248,7 @@ export default function ProductsPage() {
         ) : null}
 
         {error ? (
-          <div role="alert" className="border border-black bg-neutral-100 p-4 text-xs text-black">
+          <div role="alert" className="border border-black bg-neutral-900 p-4 text-xs text-white">
             {error}
           </div>
         ) : null}
@@ -283,7 +283,7 @@ export default function ProductsPage() {
                       setCurrentPage(1);
                     }}
                     placeholder="Search by name, product code, SKU, or tag..."
-                    className="w-full min-h-11 border border-black bg-white pl-10 pr-3 text-sm text-black placeholder:text-neutral-500"
+                    className="w-full min-h-11 border border-black bg-black pl-10 pr-3 text-sm text-white placeholder:text-neutral-500"
                   />
                 </div>
 
@@ -297,7 +297,7 @@ export default function ProductsPage() {
                     setCategoryFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="min-h-11 border border-black bg-white px-3 text-xs uppercase tracking-[0.12em] text-black cursor-pointer"
+                  className="min-h-11 border border-black bg-black px-3 text-xs uppercase tracking-[0.12em] text-white cursor-pointer"
                 >
                   <option value="all">All Categories</option>
                   {categories.map((cat) => (
@@ -317,7 +317,7 @@ export default function ProductsPage() {
                     setStatusFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="min-h-11 border border-black bg-white px-3 text-xs uppercase tracking-[0.12em] text-black cursor-pointer"
+                  className="min-h-11 border border-black bg-black px-3 text-xs uppercase tracking-[0.12em] text-white cursor-pointer"
                 >
                   <option value="all-live">Live Catalog (Exclude Deleted)</option>
                   <option value="active">Active</option>
@@ -330,16 +330,16 @@ export default function ProductsPage() {
             </search>
 
             {loading ? (
-              <div className="border border-neutral-200 bg-white p-10 text-center text-xs text-neutral-600">
+              <div className="border border-neutral-800 bg-black p-10 text-center text-xs text-neutral-400">
                 Loading products, colors, and variants from Firestore...
               </div>
             ) : filteredProducts.length === 0 ? (
-              <div className="border border-neutral-200 bg-white p-12 text-center space-y-3">
+              <div className="border border-neutral-800 bg-black p-12 text-center space-y-3">
                 <Shirt className="h-8 w-8 mx-auto text-neutral-500" aria-hidden="true" />
-                <h2 className="text-sm font-medium tracking-[0.14em] uppercase text-black">
+                <h2 className="text-sm font-medium tracking-[0.14em] uppercase text-white">
                   No Products Found
                 </h2>
-                <p className="text-xs text-neutral-600 max-w-md mx-auto">
+                <p className="text-xs text-neutral-400 max-w-md mx-auto">
                   {products.length === 0
                     ? 'Add your first product with color galleries, size variants, and automatic SKU generation.'
                     : 'No products match your current search or filter selection.'}
@@ -367,8 +367,8 @@ export default function ProductsPage() {
                 />
 
                 {totalPages > 1 ? (
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 pt-4 text-xs">
-                    <span className="text-neutral-600">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-800 pt-4 text-xs">
+                    <span className="text-neutral-400">
                       Showing {(safePage - 1) * PAGE_SIZE + 1}–
                       {Math.min(safePage * PAGE_SIZE, filteredProducts.length)} of{' '}
                       {filteredProducts.length}
@@ -378,7 +378,7 @@ export default function ProductsPage() {
                         type="button"
                         disabled={safePage <= 1}
                         onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                        className="min-h-10 border border-black bg-white px-3 uppercase tracking-[0.12em] text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                        className="min-h-10 border border-black bg-black px-3 uppercase tracking-[0.12em] text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
                       >
                         Previous
                       </button>
@@ -389,7 +389,7 @@ export default function ProductsPage() {
                         type="button"
                         disabled={safePage >= totalPages}
                         onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                        className="min-h-10 border border-black bg-white px-3 uppercase tracking-[0.12em] text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                        className="min-h-10 border border-black bg-black px-3 uppercase tracking-[0.12em] text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
                       >
                         Next
                       </button>
@@ -410,15 +410,15 @@ export default function ProductsPage() {
           aria-modal="true"
           aria-labelledby="view-product-title"
         >
-          <div className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto border border-black bg-white p-6 space-y-5 text-black">
-            <div className="flex items-start justify-between gap-4 border-b border-neutral-200 pb-4">
+          <div className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto border border-black bg-black p-6 space-y-5 text-white">
+            <div className="flex items-start justify-between gap-4 border-b border-neutral-800 pb-4">
               <div>
-                <p className="text-[11px] tracking-[0.18em] uppercase text-neutral-600">
+                <p className="text-[11px] tracking-[0.18em] uppercase text-neutral-400">
                   {viewingProduct.categoryLabel} · {viewingProduct.productCode} · {viewingProduct.status}
                 </p>
                 <h2
                   id="view-product-title"
-                  className="text-xl font-medium tracking-[0.08em] uppercase text-black"
+                  className="text-xl font-medium tracking-[0.08em] uppercase text-white"
                 >
                   {viewingProduct.productName}
                 </h2>
@@ -427,13 +427,13 @@ export default function ProductsPage() {
                 type="button"
                 onClick={() => setViewingProduct(null)}
                 aria-label="Close product details"
-                className="inline-flex h-9 w-9 items-center justify-center border border-neutral-300 text-black hover:border-black cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center border border-neutral-700 text-white hover:border-black cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 border border-neutral-200 bg-neutral-50 p-3.5 text-xs">
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 border border-neutral-800 bg-neutral-900 p-3.5 text-xs">
               <div>
                 <dt className="uppercase tracking-[0.12em] text-neutral-500">Gender</dt>
                 <dd className="mt-0.5 font-medium">{viewingProduct.gender || '—'}</dd>
@@ -452,13 +452,13 @@ export default function ProductsPage() {
               </div>
             </dl>
 
-            <p className="text-sm text-neutral-700 whitespace-pre-line leading-relaxed">
+            <p className="text-sm text-neutral-300 whitespace-pre-line leading-relaxed">
               {viewingProduct.description || 'No description provided.'}
             </p>
 
             {/* Color Tabs */}
             {(viewingProduct.colors || []).length > 0 ? (
-              <div className="space-y-4 border-t border-neutral-200 pt-4">
+              <div className="space-y-4 border-t border-neutral-800 pt-4">
                 <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product colors">
                   {viewingProduct.colors.map((col) => {
                     const active = viewedColor?.colorId === col.colorId;
@@ -472,7 +472,7 @@ export default function ProductsPage() {
                         className={`inline-flex items-center gap-2 min-h-9 px-3 border text-xs uppercase tracking-[0.12em] cursor-pointer ${
                           active
                             ? 'border-black bg-black text-white font-semibold'
-                            : 'border-black bg-white text-black hover:bg-neutral-100'
+                            : 'border-black bg-black text-white hover:bg-neutral-900'
                         }`}
                       >
                         <span
@@ -494,7 +494,7 @@ export default function ProductsPage() {
                         {viewedColor.images.map((img, idx) => (
                           <div
                             key={img.imageId || idx}
-                            className="aspect-[3/4] border border-neutral-200 bg-neutral-100 overflow-hidden"
+                            className="aspect-[3/4] border border-neutral-800 bg-neutral-900 overflow-hidden"
                           >
                             <img
                               src={img.imageUrl || img.imageURL}
@@ -506,10 +506,10 @@ export default function ProductsPage() {
                       </div>
                     ) : null}
 
-                    <div className="border border-neutral-200 overflow-x-auto">
+                    <div className="border border-neutral-800 overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="border-b border-black bg-neutral-50 text-[10px] uppercase tracking-[0.14em]">
+                          <tr className="border-b border-black bg-neutral-900 text-[10px] uppercase tracking-[0.14em]">
                             <th scope="col" className="py-2 px-3">Size</th>
                             <th scope="col" className="py-2 px-3">SKU</th>
                             <th scope="col" className="py-2 px-3">Original</th>
@@ -537,12 +537,12 @@ export default function ProductsPage() {
               </div>
             ) : null}
 
-            <div className="flex flex-wrap justify-end gap-2 border-t border-neutral-200 pt-4">
+            <div className="flex flex-wrap justify-end gap-2 border-t border-neutral-800 pt-4">
               {viewingProduct.status === 'deleted' ? (
                 <button
                   type="button"
                   onClick={() => handleRestoreAsInactive(viewingProduct)}
-                  className="min-h-10 border border-black bg-white text-black px-5 text-xs tracking-[0.14em] uppercase hover:bg-neutral-100 cursor-pointer"
+                  className="min-h-10 border border-black bg-black text-white px-5 text-xs tracking-[0.14em] uppercase hover:bg-neutral-900 cursor-pointer"
                 >
                   Restore as Inactive
                 </button>
@@ -561,7 +561,7 @@ export default function ProductsPage() {
               <button
                 type="button"
                 onClick={() => setViewingProduct(null)}
-                className="min-h-10 border border-black bg-white text-black px-5 text-xs tracking-[0.14em] uppercase cursor-pointer"
+                className="min-h-10 border border-black bg-black text-white px-5 text-xs tracking-[0.14em] uppercase cursor-pointer"
               >
                 Close
               </button>

@@ -79,13 +79,13 @@ export default function AdminProfile() {
   return (
     <AdminLayout title="Admin Profile" subtitle="Account & Security">
       <div className="max-w-2xl space-y-6">
-        <section className="border border-neutral-200 bg-white p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-4">
+        <section className="border border-neutral-800 bg-black p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-4">
             <div>
-              <h2 className="text-sm font-semibold tracking-[0.16em] uppercase text-black">
+              <h2 className="text-sm font-semibold tracking-[0.16em] uppercase text-white">
                 Account Information
               </h2>
-              <p className="text-xs text-neutral-600 mt-0.5">
+              <p className="text-xs text-neutral-400 mt-0.5">
                 Trusted role verification is enforced via Firebase Auth and Firestore Security Rules.
               </p>
             </div>
@@ -94,31 +94,31 @@ export default function AdminProfile() {
             </span>
           </div>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs border border-neutral-200 bg-neutral-50 p-4">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs border border-neutral-800 bg-neutral-900 p-4">
             <div>
               <dt className="uppercase tracking-[0.14em] text-neutral-500">Admin Email</dt>
-              <dd className="mt-1 font-medium text-black break-all">
+              <dd className="mt-1 font-medium text-white break-all">
                 {userProfile?.email || firebaseUser?.email}
               </dd>
             </div>
             <div>
               <dt className="uppercase tracking-[0.14em] text-neutral-500">Verified Role</dt>
-              <dd className="mt-1 uppercase tracking-[0.14em] font-medium text-black">{role}</dd>
+              <dd className="mt-1 uppercase tracking-[0.14em] font-medium text-white">{role}</dd>
             </div>
             <div className="sm:col-span-2">
               <dt className="uppercase tracking-[0.14em] text-neutral-500">Firebase UID</dt>
-              <dd className="mt-1 font-mono text-black break-all">{firebaseUser?.uid}</dd>
+              <dd className="mt-1 font-mono text-white break-all">{firebaseUser?.uid}</dd>
             </div>
           </dl>
 
           {saveError ? (
-            <div role="alert" className="border border-black bg-neutral-100 p-3 text-xs text-black">
+            <div role="alert" className="border border-black bg-neutral-900 p-3 text-xs text-white">
               {saveError}
             </div>
           ) : null}
 
           {saveMessage ? (
-            <div role="status" className="border border-black bg-neutral-100 p-3 text-xs text-black">
+            <div role="status" className="border border-black bg-neutral-900 p-3 text-xs text-white">
               {saveMessage}
             </div>
           ) : null}
@@ -127,7 +127,7 @@ export default function AdminProfile() {
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-profile-name"
-                className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+                className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
               >
                 Admin Name <span aria-hidden="true">*</span>
               </label>
@@ -141,14 +141,14 @@ export default function AdminProfile() {
                   setDraftName(e.target.value);
                   setSaveMessage('');
                 }}
-                className="w-full min-h-11 border border-black bg-white px-3 text-sm text-black"
+                className="w-full min-h-11 border border-black bg-black px-3 text-sm text-white"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-profile-phone"
-                className="block text-xs font-medium tracking-[0.16em] uppercase text-black"
+                className="block text-xs font-medium tracking-[0.16em] uppercase text-white"
               >
                 Phone Number
               </label>
@@ -162,7 +162,7 @@ export default function AdminProfile() {
                   setSaveMessage('');
                 }}
                 placeholder="+91 98765 43210"
-                className="w-full min-h-11 border border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+                className="w-full min-h-11 border border-black bg-black px-3 text-sm text-white placeholder:text-neutral-500"
               />
             </div>
 
@@ -179,7 +179,7 @@ export default function AdminProfile() {
                 type="button"
                 disabled={signingOut}
                 onClick={handleLogout}
-                className="inline-flex items-center gap-2 min-h-11 border border-black bg-white text-black px-5 text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-100 cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-11 border border-black bg-black text-white px-5 text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-900 cursor-pointer"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span>{signingOut ? 'Signing Out...' : 'Logout'}</span>

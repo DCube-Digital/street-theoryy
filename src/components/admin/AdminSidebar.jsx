@@ -28,7 +28,7 @@ export default function AdminSidebar({
   const linkClass = ({ isActive }) =>
     `flex items-center gap-3 min-h-11 px-4 text-xs tracking-[0.16em] uppercase transition-colors ${
       isActive
-        ? 'bg-white text-black font-semibold'
+        ? 'bg-neutral-800 text-white font-semibold'
         : 'text-white hover:bg-neutral-900'
     }`;
 

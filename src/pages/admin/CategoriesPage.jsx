@@ -153,7 +153,7 @@ export default function CategoriesPage() {
                 type="button"
                 disabled={busyAction}
                 onClick={handleSeedInitial}
-                className="min-h-11 border border-black bg-white px-4 text-xs font-medium tracking-[0.14em] uppercase text-black hover:bg-neutral-100 disabled:opacity-40 cursor-pointer"
+                className="min-h-11 border border-black bg-black px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
               >
                 Seed Core 4
               </button>
@@ -178,7 +178,7 @@ export default function CategoriesPage() {
         {notice ? (
           <div
             role="status"
-            className="flex items-center justify-between gap-4 border border-black bg-neutral-100 p-3.5 text-xs text-black"
+            className="flex items-center justify-between gap-4 border border-black bg-neutral-900 p-3.5 text-xs text-white"
           >
             <span>{notice}</span>
             <button
@@ -193,7 +193,7 @@ export default function CategoriesPage() {
         ) : null}
 
         {error ? (
-          <div role="alert" className="border border-black bg-neutral-100 p-4 text-xs text-black">
+          <div role="alert" className="border border-black bg-neutral-900 p-4 text-xs text-white">
             {error}
           </div>
         ) : null}
@@ -229,22 +229,22 @@ export default function CategoriesPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search categories..."
-                  className="w-full min-h-11 border border-black bg-white pl-10 pr-3 text-sm text-black placeholder:text-neutral-500"
+                  className="w-full min-h-11 border border-black bg-black pl-10 pr-3 text-sm text-white placeholder:text-neutral-500"
                 />
               </div>
             </search>
 
             {loading ? (
-              <div className="border border-neutral-200 bg-white p-10 text-center text-xs text-neutral-600">
+              <div className="border border-neutral-800 bg-black p-10 text-center text-xs text-neutral-400">
                 Loading categories...
               </div>
             ) : filteredCategories.length === 0 ? (
-              <div className="border border-neutral-200 bg-white p-12 text-center space-y-4">
+              <div className="border border-neutral-800 bg-black p-12 text-center space-y-4">
                 <FolderTree className="h-8 w-8 mx-auto text-neutral-500" aria-hidden="true" />
-                <h2 className="text-sm font-medium tracking-[0.14em] uppercase text-black">
+                <h2 className="text-sm font-medium tracking-[0.14em] uppercase text-white">
                   No Categories Found
                 </h2>
-                <p className="text-xs text-neutral-600 max-w-md mx-auto">
+                <p className="text-xs text-neutral-400 max-w-md mx-auto">
                   Initialize the four core collections (T-Shirts, Shirts, Bottomwear, Accessories)
                   or create a custom category.
                 </p>
@@ -253,7 +253,7 @@ export default function CategoriesPage() {
                     type="button"
                     disabled={busyAction}
                     onClick={handleSeedInitial}
-                    className="min-h-11 border border-black bg-white px-4 text-xs uppercase tracking-[0.14em] text-black hover:bg-neutral-100 cursor-pointer"
+                    className="min-h-11 border border-black bg-black px-4 text-xs uppercase tracking-[0.14em] text-white hover:bg-neutral-900 cursor-pointer"
                   >
                     Seed Initial Categories
                   </button>
@@ -274,11 +274,11 @@ export default function CategoriesPage() {
                 tabIndex={0}
                 role="region"
                 aria-label="Categories table"
-                className="border border-neutral-200 bg-white overflow-x-auto"
+                className="border border-neutral-800 bg-black overflow-x-auto"
               >
                 <table className="w-full text-left border-collapse min-w-[760px]">
                   <thead>
-                    <tr className="border-b border-black bg-neutral-50 text-[11px] font-semibold tracking-[0.16em] uppercase text-black">
+                    <tr className="border-b border-black bg-neutral-900 text-[11px] font-semibold tracking-[0.16em] uppercase text-white">
                       <th scope="col" className="py-3.5 px-4">Order</th>
                       <th scope="col" className="py-3.5 px-4">Category</th>
                       <th scope="col" className="py-3.5 px-4">Description</th>
@@ -287,12 +287,12 @@ export default function CategoriesPage() {
                       <th scope="col" className="py-3.5 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200 text-sm text-black">
+                  <tbody className="divide-y divide-neutral-200 text-sm text-white">
                     {filteredCategories.map((cat) => {
                       const assignedCount = productCountByCategory.get(cat.categoryId) || 0;
                       return (
-                        <tr key={cat.categoryId} className="hover:bg-neutral-50 transition-colors">
-                          <td className="py-3.5 px-4 font-mono text-xs text-neutral-600">
+                        <tr key={cat.categoryId} className="hover:bg-neutral-900 transition-colors">
+                          <td className="py-3.5 px-4 font-mono text-xs text-neutral-400">
                             {cat.displayOrder === 999 ? '—' : cat.displayOrder}
                           </td>
                           <th scope="row" className="py-3.5 px-4 font-normal text-left">
@@ -301,22 +301,22 @@ export default function CategoriesPage() {
                                 <img
                                   src={cat.imageUrl}
                                   alt={cat.categoryName}
-                                  className="h-11 w-11 border border-neutral-200 object-cover shrink-0"
+                                  className="h-11 w-11 border border-neutral-800 object-cover shrink-0"
                                 />
                               ) : (
-                                <div className="h-11 w-11 border border-neutral-200 bg-neutral-100 flex items-center justify-center shrink-0">
+                                <div className="h-11 w-11 border border-neutral-800 bg-neutral-900 flex items-center justify-center shrink-0">
                                   <FolderTree className="h-4 w-4 text-neutral-500" aria-hidden="true" />
                                 </div>
                               )}
                               <div>
-                                <p className="font-medium text-black">{cat.categoryName}</p>
+                                <p className="font-medium text-white">{cat.categoryName}</p>
                                 <p className="text-[11px] font-mono text-neutral-500">
                                   {cat.categorySlug}
                                 </p>
                               </div>
                             </div>
                           </th>
-                          <td className="py-3.5 px-4 text-xs text-neutral-700 max-w-xs">
+                          <td className="py-3.5 px-4 text-xs text-neutral-300 max-w-xs">
                             {cat.description || '—'}
                           </td>
                           <td className="py-3.5 px-4 font-mono text-xs">{assignedCount}</td>
@@ -328,7 +328,7 @@ export default function CategoriesPage() {
                               className={`px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase border cursor-pointer ${
                                 cat.isActive
                                   ? 'border-black bg-black text-white'
-                                  : 'border-black bg-white text-black'
+                                  : 'border-black bg-black text-white'
                               }`}
                             >
                               {cat.isActive ? 'Active' : 'Inactive'}
@@ -344,7 +344,7 @@ export default function CategoriesPage() {
                                   setNotice('');
                                 }}
                                 aria-label={`Edit ${cat.categoryName}`}
-                                className="inline-flex h-9 w-9 items-center justify-center border border-neutral-300 bg-white text-black hover:border-black cursor-pointer"
+                                className="inline-flex h-9 w-9 items-center justify-center border border-neutral-700 bg-black text-white hover:border-black cursor-pointer"
                               >
                                 <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -352,7 +352,7 @@ export default function CategoriesPage() {
                                 type="button"
                                 onClick={() => setDeleteTarget(cat)}
                                 aria-label={`Delete ${cat.categoryName}`}
-                                className="inline-flex h-9 w-9 items-center justify-center border border-neutral-300 bg-white text-black hover:bg-black hover:text-white cursor-pointer"
+                                className="inline-flex h-9 w-9 items-center justify-center border border-neutral-700 bg-black text-white hover:bg-black hover:text-white cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
