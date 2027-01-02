@@ -79,8 +79,8 @@ export default function AdminProfile() {
   return (
     <AdminLayout title="Admin Profile" subtitle="Account & Security">
       <div className="max-w-2xl space-y-6">
-        <section className="border border-neutral-800 bg-black p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-4">
+        <section className="border border-[#272730] bg-[#111115] p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#272730] pb-4">
             <div>
               <h2 className="text-sm font-semibold tracking-[0.16em] uppercase text-white">
                 Account Information
@@ -89,36 +89,42 @@ export default function AdminProfile() {
                 Trusted role verification is enforced via Firebase Auth and Firestore Security Rules.
               </p>
             </div>
-            <span className="border border-black bg-black text-white px-3 py-1 text-[10px] font-medium tracking-[0.16em] uppercase">
+            <span
+              className={`border px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase ${
+                isActiveAccount
+                  ? 'border-[#D4AF37]/60 bg-[#D4AF37]/15 text-[#D4AF37]'
+                  : 'border-red-500/60 bg-red-950/40 text-red-200'
+              }`}
+            >
               {isActiveAccount ? 'Active Admin' : 'Inactive'}
             </span>
           </div>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs border border-neutral-800 bg-neutral-900 p-4">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs border border-[#272730] bg-[#18181F] p-4">
             <div>
-              <dt className="uppercase tracking-[0.14em] text-neutral-500">Admin Email</dt>
+              <dt className="uppercase tracking-[0.14em] text-neutral-400">Admin Email</dt>
               <dd className="mt-1 font-medium text-white break-all">
                 {userProfile?.email || firebaseUser?.email}
               </dd>
             </div>
             <div>
-              <dt className="uppercase tracking-[0.14em] text-neutral-500">Verified Role</dt>
-              <dd className="mt-1 uppercase tracking-[0.14em] font-medium text-white">{role}</dd>
+              <dt className="uppercase tracking-[0.14em] text-neutral-400">Verified Role</dt>
+              <dd className="mt-1 uppercase tracking-[0.14em] font-semibold text-[#D4AF37]">{role}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="uppercase tracking-[0.14em] text-neutral-500">Firebase UID</dt>
+              <dt className="uppercase tracking-[0.14em] text-neutral-400">Firebase UID</dt>
               <dd className="mt-1 font-mono text-white break-all">{firebaseUser?.uid}</dd>
             </div>
           </dl>
 
           {saveError ? (
-            <div role="alert" className="border border-black bg-neutral-900 p-3 text-xs text-white">
+            <div role="alert" className="border border-red-500/60 bg-red-950/40 p-3 text-xs text-red-200">
               {saveError}
             </div>
           ) : null}
 
           {saveMessage ? (
-            <div role="status" className="border border-black bg-neutral-900 p-3 text-xs text-white">
+            <div role="status" className="border border-[#D4AF37]/50 bg-[#181610] p-3 text-xs text-[#E6C35A]">
               {saveMessage}
             </div>
           ) : null}
@@ -141,7 +147,7 @@ export default function AdminProfile() {
                   setDraftName(e.target.value);
                   setSaveMessage('');
                 }}
-                className="w-full min-h-11 border border-black bg-black px-3 text-sm text-white"
+                className="w-full min-h-11 border border-[#2F2F3A] bg-[#18181F] px-3 text-sm text-white focus:border-[#D4AF37]"
               />
             </div>
 
@@ -162,7 +168,7 @@ export default function AdminProfile() {
                   setSaveMessage('');
                 }}
                 placeholder="+91 98765 43210"
-                className="w-full min-h-11 border border-black bg-black px-3 text-sm text-white placeholder:text-neutral-500"
+                className="w-full min-h-11 border border-[#2F2F3A] bg-[#18181F] px-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#D4AF37]"
               />
             </div>
 
@@ -170,7 +176,7 @@ export default function AdminProfile() {
               <button
                 type="submit"
                 disabled={saving}
-                className="min-h-11 bg-black text-white px-6 text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-800 disabled:opacity-50 cursor-pointer"
+                className="min-h-11 bg-[#D4AF37] text-[#070709] px-6 text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E6C35A] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Profile'}
               </button>
@@ -179,7 +185,7 @@ export default function AdminProfile() {
                 type="button"
                 disabled={signingOut}
                 onClick={handleLogout}
-                className="inline-flex items-center gap-2 min-h-11 border border-black bg-black text-white px-5 text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-900 cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-11 border border-[#383846] bg-[#18181F] text-white px-5 text-xs font-medium tracking-[0.16em] uppercase hover:border-white transition-colors cursor-pointer"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span>{signingOut ? 'Signing Out...' : 'Logout'}</span>

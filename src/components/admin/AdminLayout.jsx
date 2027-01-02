@@ -23,7 +23,7 @@ export default function AdminLayout({ title, subtitle = 'STREET.THEORYY Administ
   };
 
   return (
-    <div className="min-h-dvh bg-black text-white flex">
+    <div className="admin-theme min-h-dvh bg-[#070709] text-white flex">
       <AdminSidebar
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
@@ -31,10 +31,11 @@ export default function AdminLayout({ title, subtitle = 'STREET.THEORYY Administ
         signingOut={signingOut}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col bg-black">
+      <div className="flex-1 min-w-0 flex flex-col bg-[#070709]">
         <AdminHeader
           title={title}
           subtitle={subtitle}
+          mobileOpen={mobileOpen}
           onOpenSidebar={() => setMobileOpen(true)}
           actions={actions}
         />

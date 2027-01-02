@@ -17,6 +17,16 @@ export function formatSequentialOrderId(sequenceNumber) {
 }
 
 /**
+ * Returns true if the value matches a friendly Customer ID (`ST-CUS-000001`, `CUST001`, or `ST-XXXX-XXXX`)
+ * rather than being empty or a raw Firebase Auth UID.
+ */
+export function isFriendlyCustomerId(value) {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return /^(ST-CUS-\d+|CUST\d+|ST-[A-Z0-9]{4}-[A-Z0-9]{4})$/i.test(trimmed);
+}
+
+/**
  * Legacy fallback identifier generator preserved for backwards compatibility.
  * New customers receive sequential ST-CUS-XXXXXX IDs via Firestore transactions.
  */

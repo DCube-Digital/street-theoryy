@@ -10,7 +10,7 @@ export default function MyOrders() {
     <div className="min-h-dvh bg-canvas text-ink flex flex-col">
       <Header />
 
-      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 py-10">
+      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 py-6 sm:py-10">
         <CustomerOrdersSection id="my-orders-list" />
       </main>
 

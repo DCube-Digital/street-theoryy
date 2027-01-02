@@ -8,15 +8,26 @@ dist/
 dist-ssr/
 .vite/
 *.local
+*.tsbuildinfo
+.eslintcache
 
-# Testing & coverage
+# Hosting & deployment artifacts
+.vercel/
+.firebase/
+
+# Testing, coverage & Playwright outputs
 coverage/
 .nyc_output/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 
 # Environment variables & secrets
 .env
 .env.*
 !.env.example
+!.env.test.example
 *serviceAccount*.json
 *firebase-adminsdk*.json
 *-adminsdk-*.json
@@ -24,7 +35,6 @@ coverage/
 *.key
 
 # Firebase CLI & Emulator artifacts
-.firebase/
 firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
@@ -32,6 +42,15 @@ database-debug.log*
 pubsub-debug.log*
 storage-debug.log*
 firebase-export-*
+
+# Temp, backup & root debug captures
+*.tmp
+*.bak
+*.backup*
+debug-*.png
+test-*.png
+cart-*.png
+current-state.png
 
 # Logs
 logs/

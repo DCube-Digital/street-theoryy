@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import Footer from '../../components/common/Footer';
 import Header from '../../components/common/Header';
-import LoadingScreen from '../../components/common/LoadingScreen';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
@@ -105,7 +104,13 @@ function ProductDetailsContent({ productId }) {
   }, [colorVariants, selectedVariantId]);
 
   if (loading) {
-    return <LoadingScreen message="Loading garment details..." tone="light" />;
+    return (
+      <div className="min-h-dvh bg-canvas text-ink flex flex-col">
+        <Header />
+        <main id="storefront" tabIndex={-1} className="flex-1 bg-canvas" aria-busy="true" />
+        <Footer />
+      </div>
+    );
   }
 
   if (loadError || !product) {
@@ -122,7 +127,7 @@ function ProductDetailsContent({ productId }) {
             </p>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 min-h-11 bg-ink text-canvas px-6 text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-800"
+              className="inline-flex items-center gap-2 min-h-11 bg-[#D4AF37] text-[#070709] px-6 text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E6C35A] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Shop</span>
@@ -232,7 +237,7 @@ function ProductDetailsContent({ productId }) {
     <div className="min-h-dvh bg-canvas text-ink flex flex-col">
       <Header />
 
-      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 py-5 sm:py-10 space-y-5 sm:space-y-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
           <Link to="/" className="hover:text-ink">
@@ -246,13 +251,13 @@ function ProductDetailsContent({ productId }) {
             {product.categoryLabel}
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="text-ink font-medium truncate max-w-xs">{product.productName}</span>
+          <span className="text-ink font-medium truncate max-w-[12rem] sm:max-w-xs">{product.productName}</span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
           {/* Product Gallery (Bound to Selected Color) */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="border border-line bg-surface overflow-hidden flex items-center justify-center h-[400px] sm:h-[500px] lg:h-[600px] w-full">
+          <div className="lg:col-span-7 space-y-3 sm:space-y-4 min-w-0">
+            <div className="border border-line bg-surface overflow-hidden flex items-center justify-center h-[340px] sm:h-[480px] lg:h-[600px] w-full">
               {currentImage ? (
                 <img
                   src={currentImage}
@@ -269,7 +274,7 @@ function ProductDetailsContent({ productId }) {
             </div>
 
             {colorImages.length > 1 ? (
-              <div className="grid grid-cols-5 gap-3">
+              <div className="flex overflow-x-auto sm:grid sm:grid-cols-5 gap-2.5 sm:gap-3 pb-1 scrollbar-hide">
                 {colorImages.map((img, idx) => (
                   <button
                     key={img.imageId || `${img.imageUrl}-${idx}`}
@@ -277,10 +282,10 @@ function ProductDetailsContent({ productId }) {
                     onClick={() => setActiveImageIndex(idx)}
                     aria-label={`View ${selectedColor?.colorName || ''} image ${idx + 1}`}
                     aria-current={safeImageIndex === idx ? 'true' : undefined}
-                    className={`h-24 border overflow-hidden bg-surface cursor-pointer flex items-center justify-center ${
+                    className={`w-16 h-20 sm:w-auto sm:h-24 shrink-0 border overflow-hidden bg-surface cursor-pointer flex items-center justify-center transition-colors ${
                       safeImageIndex === idx
-                        ? 'border-ink ring-1 ring-ink'
-                        : 'border-line hover:border-ink'
+                        ? 'border-[#D4AF37] ring-1 ring-[#D4AF37]'
+                        : 'border-line hover:border-white'
                     }`}
                   >
                     <img
@@ -304,10 +309,10 @@ function ProductDetailsContent({ productId }) {
                   {[product.categoryLabel, product.gender, product.fit].filter(Boolean).join(' · ')}
                 </span>
                 <span
-                  className={`px-2.5 py-1 text-[11px] font-medium tracking-[0.14em] uppercase ${
+                  className={`px-2.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase border ${
                     variantInStock
-                      ? 'bg-surface text-ink border border-line'
-                      : 'bg-ink text-canvas'
+                      ? 'border-[#D4AF37]/60 bg-[#D4AF37]/15 text-[#D4AF37]'
+                      : 'border-red-500/50 bg-red-950/40 text-red-200'
                   }`}
                 >
                   {variantInStock ? `In Stock (${selectedVariant.stockQuantity})` : 'Out of Stock'}
@@ -373,8 +378,8 @@ function ProductDetailsContent({ productId }) {
                         onClick={() => handleSelectColor(color)}
                         className={`inline-flex items-center gap-2 min-h-11 px-3.5 border text-xs tracking-[0.12em] uppercase transition-colors cursor-pointer ${
                           active
-                            ? 'border-ink bg-ink text-canvas font-semibold'
-                            : 'border-line bg-canvas text-ink hover:border-ink'
+                            ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#D4AF37] font-semibold'
+                            : 'border-[#2F2F3A] bg-surface text-neutral-200 hover:border-[#D4AF37]'
                         }`}
                       >
                         <span
@@ -422,8 +427,8 @@ function ProductDetailsContent({ productId }) {
                         }
                         className={`min-w-12 min-h-11 px-4 border text-xs tracking-[0.14em] uppercase transition-colors cursor-pointer disabled:opacity-35 disabled:line-through disabled:cursor-not-allowed ${
                           active
-                            ? 'border-ink bg-ink text-canvas font-semibold'
-                            : 'border-line bg-canvas text-ink hover:border-ink'
+                            ? 'border-[#D4AF37] bg-[#D4AF37] text-[#070709] font-semibold'
+                            : 'border-[#2F2F3A] bg-surface text-neutral-200 hover:border-[#D4AF37] hover:text-[#D4AF37]'
                         }`}
                       >
                         {variant.size}
@@ -470,9 +475,9 @@ function ProductDetailsContent({ productId }) {
             {validationError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 border border-ink bg-surface p-3.5 text-sm text-ink"
+                className="flex items-start gap-2.5 border border-red-500/60 bg-red-950/40 p-3.5 text-sm text-red-100"
               >
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <AlertCircle className="h-4 w-4 text-red-300 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{validationError}</span>
               </div>
             ) : null}
@@ -481,7 +486,7 @@ function ProductDetailsContent({ productId }) {
               <div
                 role="status"
                 aria-live="polite"
-                className="flex flex-wrap items-center justify-between gap-3 border border-ink bg-surface p-3.5 text-sm text-ink"
+                className="flex flex-wrap items-center justify-between gap-3 border border-[#D4AF37]/60 bg-[#181610] p-3.5 text-sm text-[#E6C35A]"
               >
                 <span className="inline-flex items-center gap-2 font-medium">
                   <Check className="h-4 w-4" aria-hidden="true" />
@@ -489,7 +494,7 @@ function ProductDetailsContent({ productId }) {
                 </span>
                 <Link
                   to="/cart"
-                  className="text-xs font-semibold tracking-[0.16em] uppercase underline underline-offset-4"
+                  className="text-xs font-semibold tracking-[0.16em] uppercase underline underline-offset-4 hover:text-white"
                 >
                   View Cart
                 </Link>
@@ -502,7 +507,7 @@ function ProductDetailsContent({ productId }) {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={adding || !variantInStock}
-                className="flex-1 inline-flex items-center justify-center gap-2 min-h-12 bg-ink text-canvas px-6 text-xs font-medium tracking-[0.18em] uppercase hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 min-h-12 bg-[#D4AF37] text-[#070709] px-6 text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#E6C35A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -524,10 +529,14 @@ function ProductDetailsContent({ productId }) {
                   toggleWishlist(product.productId);
                 }}
                 aria-pressed={wishlisted}
-                className="inline-flex items-center justify-center gap-2 min-h-12 border border-line px-5 text-xs font-medium tracking-[0.16em] uppercase text-ink hover:border-ink transition-colors cursor-pointer"
+                className={`inline-flex items-center justify-center gap-2 min-h-12 border px-5 text-xs font-medium tracking-[0.16em] uppercase transition-colors cursor-pointer ${
+                  wishlisted
+                    ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#D4AF37]'
+                    : 'border-[#383846] bg-[#18181F] text-white hover:border-[#D4AF37] hover:text-[#D4AF37]'
+                }`}
               >
                 <Heart
-                  className={`h-4 w-4 ${wishlisted ? 'fill-ink text-ink' : 'text-ink'}`}
+                  className={`h-4 w-4 ${wishlisted ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-current'}`}
                   aria-hidden="true"
                 />
                 <span>{wishlisted ? 'Saved' : 'Save'}</span>

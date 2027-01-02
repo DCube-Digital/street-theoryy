@@ -53,10 +53,10 @@ export default function ConfirmDialog({
       aria-labelledby={titleId}
       onClose={handleClose}
       onCancel={handleCancelEvent}
-      className="border border-black bg-black text-white shadow-2xl max-w-md"
+      className="border border-[#D4AF37]/40 bg-[#111115] text-white shadow-2xl max-w-md"
     >
       <div className="p-6 space-y-5">
-        <div className="flex items-start justify-between gap-4 border-b border-neutral-800 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#272730] pb-4">
           <h1
             id={titleId}
             className="text-sm font-semibold tracking-[0.16em] uppercase text-white"
@@ -68,7 +68,7 @@ export default function ConfirmDialog({
             disabled={busy}
             onClick={onCancel}
             aria-label="Close dialog"
-            className="inline-flex h-8 w-8 items-center justify-center border border-neutral-800 text-white hover:border-black disabled:opacity-40 cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center border border-[#383846] bg-[#18181F] text-white hover:border-white disabled:opacity-40 transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -83,7 +83,7 @@ export default function ConfirmDialog({
             autoFocus
             disabled={busy}
             onClick={onCancel}
-            className="min-h-10 border border-black bg-black px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
+            className="min-h-10 border border-[#383846] bg-[#18181F] px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:border-white disabled:opacity-40 transition-colors cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -93,7 +93,7 @@ export default function ConfirmDialog({
               type="button"
               disabled={busy}
               onClick={onSecondaryAction}
-              className="min-h-10 border border-black bg-black px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
+              className="min-h-10 border border-[#383846] bg-[#18181F] px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:border-[#D4AF37] hover:text-[#D4AF37] disabled:opacity-40 transition-colors cursor-pointer"
             >
               {secondaryActionLabel}
             </button>
@@ -103,7 +103,7 @@ export default function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className="min-h-10 bg-black px-5 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-800 disabled:opacity-50 cursor-pointer"
+            className="min-h-10 bg-red-600 px-5 text-xs font-semibold tracking-[0.14em] uppercase text-white hover:bg-red-500 disabled:opacity-50 transition-colors cursor-pointer"
           >
             {busy ? 'Processing...' : confirmLabel}
           </button>

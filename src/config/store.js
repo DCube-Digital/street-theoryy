@@ -55,8 +55,6 @@ export function validateCloudinaryConfig({
   return null;
 }
 
-export const HERO_VIDEO_URL = cleanEnvValue(env.VITE_HERO_VIDEO_URL);
-
 export const DELIVERY_CONFIG = Object.freeze({
   DELIVERY_CHARGE_INR: parseNonNegativeAmount(env.VITE_DELIVERY_CHARGE_INR, 0),
   FREE_SHIPPING_THRESHOLD_INR: parseNonNegativeAmount(env.VITE_FREE_SHIPPING_THRESHOLD_INR, 0),

@@ -29,13 +29,13 @@ class CartItemErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="p-4 sm:p-6 flex items-center gap-3 bg-red-50 border border-red-200 text-red-800">
-          <AlertCircle className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
+        <div className="p-4 sm:p-6 flex items-center gap-3 bg-red-950/50 border border-red-400/70 text-red-100">
+          <AlertCircle className="h-5 w-5 text-red-300 flex-shrink-0" aria-hidden="true" />
           <div className="flex-1">
-            <p className="text-sm font-medium">
+            <p className="text-sm font-medium text-ink">
               Unable to display this item
             </p>
-            <p className="text-xs text-red-600 mt-1">
+            <p className="text-xs text-red-200 mt-1">
               There was an error loading this cart item. Please try removing it and adding it again.
             </p>
           </div>
@@ -43,7 +43,7 @@ class CartItemErrorBoundary extends Component {
             <button
               type="button"
               onClick={this.props.onRemove}
-              className="text-xs uppercase tracking-wider text-red-700 hover:text-red-900 underline"
+              className="text-xs uppercase tracking-wider text-ink hover:text-chrome-bright underline cursor-pointer"
             >
               Remove
             </button>

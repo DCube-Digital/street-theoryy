@@ -11,8 +11,8 @@ export default function GoogleAuthButton({
       disabled={loading || disabled}
       className={
         monochrome
-          ? 'w-full inline-flex items-center justify-center gap-3 min-h-12 border border-black bg-white px-6 py-3 text-xs font-medium tracking-[0.18em] uppercase text-black hover:bg-neutral-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer'
-          : 'w-full inline-flex items-center justify-center gap-3 min-h-12 border border-ink bg-ink px-6 py-3 text-sm font-medium tracking-[0.14em] uppercase text-canvas hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer'
+          ? 'w-full inline-flex items-center justify-center gap-3 min-h-12 border border-neutral-300 bg-white px-6 py-3 text-xs font-medium tracking-[0.18em] uppercase text-black hover:bg-neutral-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer'
+          : 'w-full inline-flex items-center justify-center gap-3 min-h-12 border border-white/80 bg-white px-6 py-3 text-sm font-semibold tracking-[0.14em] uppercase text-[#070709] hover:bg-neutral-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer'
       }
     >
       {monochrome ? (

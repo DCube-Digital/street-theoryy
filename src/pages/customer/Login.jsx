@@ -4,7 +4,6 @@ import { AlertCircle, ArrowLeft } from 'lucide-react';
 import GoogleAuthButton from '../../components/auth/GoogleAuthButton';
 import BrandWordmark from '../../components/common/BrandWordmark';
 import FirebaseConfigNotice from '../../components/common/FirebaseConfigNotice';
-import LoadingScreen from '../../components/common/LoadingScreen';
 import { isFirebaseConfigured } from '../../config/firebase';
 import { useAuth } from '../../context/AuthContext';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
@@ -12,22 +11,21 @@ import { getReadableFirebaseError } from '../../utils/firebaseErrors';
 
 export default function Login() {
   useDocumentTitle('Customer Login');
-  const { isAuthenticated, loading, authError, clearAuthError, loginWithGoogle } = useAuth();
+  const { isAuthenticated, authError, clearAuthError, loginWithGoogle } = useAuth();
   const [submitting, setSubmitting] = useState(false);
   const [localError, setLocalError] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
 
   const from = location.state?.from;
-  const redirectTo = from ? `${from.pathname || '/'}${from.search || ''}` : '/';
+  const redirectTo =
+    from && from.pathname && from.pathname !== '/login'
+      ? `${from.pathname}${from.search || ''}`
+      : '/';
 
   useEffect(() => {
     clearAuthError();
   }, [clearAuthError]);
-
-  if (loading && !submitting) {
-    return <LoadingScreen message="Checking authentication status..." tone="light" />;
-  }
 
   if (isAuthenticated) {
     return <Navigate to={redirectTo} replace />;
@@ -65,10 +63,10 @@ export default function Login() {
         </Link>
       </div>
 
-      <section className="mx-auto w-full max-w-md my-10 border border-line bg-canvas p-6 sm:p-10 space-y-8">
+      <section className="mx-auto w-full max-w-md my-10 border border-[#D4AF37]/35 bg-surface p-6 sm:p-10 space-y-8 shadow-2xl">
         <div className="space-y-4 text-center">
           <BrandWordmark subtitle="Men's Apparel" tone="light" />
-          <div className="h-px w-12 bg-line mx-auto" aria-hidden="true" />
+          <div className="h-px w-12 bg-[#D4AF37]/50 mx-auto" aria-hidden="true" />
           <h1 className="text-2xl sm:text-3xl font-light tracking-[0.08em] text-ink uppercase">
             Sign In
           </h1>
@@ -83,9 +81,9 @@ export default function Login() {
         {displayError ? (
           <div
             role="alert"
-            className="flex items-start gap-3 border border-ink bg-surface p-3.5 text-sm text-ink"
+            className="flex items-start gap-3 border border-red-500/60 bg-red-950/40 p-3.5 text-sm text-red-100"
           >
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-ink" aria-hidden="true" />
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-300" aria-hidden="true" />
             <span>{displayError}</span>
           </div>
         ) : null}

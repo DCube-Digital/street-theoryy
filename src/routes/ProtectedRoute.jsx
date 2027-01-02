@@ -1,5 +1,4 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import LoadingScreen from '../components/common/LoadingScreen';
 import { useAuth } from '../context/AuthContext';
 
 /**
@@ -12,7 +11,7 @@ export default function ProtectedRoute({ children }) {
   const location = useLocation();
 
   if (loading) {
-    return <LoadingScreen message="Verifying your session..." />;
+    return <div className="min-h-dvh bg-[#070709]" aria-busy="true" />;
   }
 
   if (!isAuthenticated) {

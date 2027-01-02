@@ -3,7 +3,6 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react';
 import BrandWordmark from '../../components/common/BrandWordmark';
 import FirebaseConfigNotice from '../../components/common/FirebaseConfigNotice';
-import LoadingScreen from '../../components/common/LoadingScreen';
 import GoogleAuthButton from '../../components/auth/GoogleAuthButton';
 import { isFirebaseConfigured } from '../../config/firebase';
 import { useAuth } from '../../context/AuthContext';
@@ -16,7 +15,6 @@ export default function AdminLogin() {
     isAuthenticated,
     isAdmin,
     userProfile,
-    loading,
     authError,
     clearAuthError,
     loginAdmin,
@@ -41,10 +39,6 @@ export default function AdminLogin() {
   useEffect(() => {
     clearAuthError();
   }, [clearAuthError]);
-
-  if (loading && !submitting && !googleSubmitting) {
-    return <LoadingScreen message="Checking administrator session..." tone="light" />;
-  }
 
   if (isAdmin) {
     return <Navigate to={redirectTo} replace />;
@@ -116,7 +110,7 @@ export default function AdminLogin() {
     <main
       id="storefront"
       tabIndex={-1}
-      className="min-h-dvh bg-black text-white flex flex-col justify-between px-4 py-8 sm:px-6 outline-none"
+      className="min-h-dvh bg-[#070709] text-white flex flex-col justify-between px-4 py-8 sm:px-6 outline-none"
     >
       <div className="mx-auto w-full max-w-md flex items-center justify-between">
         <Link
@@ -126,13 +120,13 @@ export default function AdminLogin() {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Customer Website</span>
         </Link>
-        <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] uppercase text-neutral-400">
+        <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] uppercase text-[#D4AF37]">
           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Restricted</span>
         </span>
       </div>
 
-      <section className="mx-auto w-full max-w-md my-10 border border-black bg-black p-6 sm:p-10 space-y-7">
+      <section className="mx-auto w-full max-w-md my-10 border border-[#272730] bg-[#111115] p-6 sm:p-10 space-y-7">
         <div className="space-y-3">
           <BrandWordmark subtitle="Administrative Portal" tone="light" />
           <div className="pt-2 space-y-2">
@@ -164,9 +158,9 @@ export default function AdminLogin() {
             ref={errorBannerRef}
             tabIndex={-1}
             role="alert"
-            className="flex items-start gap-3 border border-black bg-neutral-900 p-3.5 text-sm text-white"
+            className="flex items-start gap-3 border border-red-500/70 bg-red-950/50 p-3.5 text-sm text-red-100"
           >
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-white" aria-hidden="true" />
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-300" aria-hidden="true" />
             <span>{displayError}</span>
           </div>
         ) : null}
@@ -197,7 +191,7 @@ export default function AdminLogin() {
                 if (formError) setFormError('');
               }}
               placeholder="admin@streettheoryy.com"
-              className="w-full min-h-12 border border-black bg-black px-3.5 text-white placeholder:text-neutral-500"
+              className="w-full min-h-12 border border-[#2F2F3A] bg-[#18181F] px-3.5 text-white placeholder:text-neutral-500 focus:border-[#D4AF37]"
             />
           </div>
 
@@ -224,7 +218,7 @@ export default function AdminLogin() {
                   if (formError) setFormError('');
                 }}
                 placeholder="Enter password"
-                className="w-full min-h-12 border border-black bg-black pl-3.5 pr-12 text-white placeholder:text-neutral-500"
+                className="w-full min-h-12 border border-[#2F2F3A] bg-[#18181F] pl-3.5 pr-12 text-white placeholder:text-neutral-500 focus:border-[#D4AF37]"
               />
               <button
                 type="button"
@@ -245,7 +239,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={submitting || googleSubmitting || !isFirebaseConfigured}
-            className="w-full inline-flex items-center justify-center gap-2 min-h-12 bg-black text-white px-6 text-xs font-medium tracking-[0.2em] uppercase hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 min-h-12 bg-[#D4AF37] text-black px-6 text-xs font-semibold tracking-[0.2em] uppercase hover:bg-[#FFD700] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>{submitting ? 'Verifying Credentials...' : 'Sign In as Admin'}</span>
@@ -253,9 +247,9 @@ export default function AdminLogin() {
         </form>
 
         <div className="flex items-center gap-3" aria-hidden="true">
-          <div className="h-px flex-1 bg-neutral-200" />
-          <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-500">Or</span>
-          <div className="h-px flex-1 bg-neutral-200" />
+          <div className="h-px flex-1 bg-neutral-800" />
+          <span className="text-[10px] tracking-[0.2em] uppercase text-neutral-400">Or</span>
+          <div className="h-px flex-1 bg-neutral-800" />
         </div>
 
         <GoogleAuthButton

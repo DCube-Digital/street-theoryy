@@ -492,10 +492,10 @@ export default function ImageUploader({
           type="button"
           disabled={disabled || isUploading || totalCountWithQueue >= 10}
           onClick={() => addInputRef.current?.click()}
-          className="inline-flex items-center gap-2 min-h-10 border border-black bg-black px-3.5 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-10 border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#070709] transition-colors disabled:opacity-40 cursor-pointer"
         >
           {isUploading ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <Loader2 className="h-4 w-4" aria-hidden="true" />
           ) : (
             <ImagePlus className="h-4 w-4" aria-hidden="true" />
           )}
@@ -530,7 +530,7 @@ export default function ImageUploader({
       <div className="flex flex-col sm:flex-row gap-2">
         <div className="relative flex-1 flex items-center">
           <Link2
-            className="h-4 w-4 text-neutral-500 absolute left-3 pointer-events-none"
+            className="h-4 w-4 text-neutral-400 absolute left-3 pointer-events-none"
             aria-hidden="true"
           />
           <label htmlFor={`${inputId}-url`} className="visually-hidden">
@@ -552,28 +552,28 @@ export default function ImageUploader({
               }
             }}
             placeholder={`Paste ${colorName} image URL (https://...)`}
-            className="w-full min-h-10 border border-black bg-black pl-9 pr-3 text-xs text-white placeholder:text-neutral-500"
+            className="w-full min-h-10 border border-[#2F2F3A] bg-[#18181F] pl-9 pr-3 text-xs text-white placeholder:text-neutral-500 focus:border-[#D4AF37]"
           />
         </div>
         <button
           type="button"
           disabled={disabled || isUploading || images.length >= 10 || !imageUrlInput.trim()}
           onClick={handleAddImageUrl}
-          className="min-h-10 border border-black bg-black px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
+          className="min-h-10 border border-[#383846] bg-[#18181F] px-4 text-xs font-medium tracking-[0.14em] uppercase text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors disabled:opacity-40 cursor-pointer"
         >
           Add URL
         </button>
       </div>
 
       {cloudinaryWarning ? (
-        <div role="alert" className="border border-black bg-neutral-900 p-3 text-xs text-white">
+        <div role="alert" className="border border-[#D4AF37]/50 bg-[#181610] p-3 text-xs text-[#E6C35A]">
           {cloudinaryWarning}
         </div>
       ) : null}
 
       {/* Upload Queue */}
       {uploadQueue.length > 0 ? (
-        <div className="border border-black bg-neutral-900 p-3 space-y-2.5">
+        <div className="border border-[#272730] bg-[#18181F] p-3 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-white">
               Upload Queue ({uploadingTasks.length} pending · {failedTasks.length} failed)
@@ -583,7 +583,7 @@ export default function ImageUploader({
                 type="button"
                 disabled={disabled || isUploading}
                 onClick={handleRetryAllFailed}
-                className="inline-flex items-center gap-1.5 border border-black bg-black px-3 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-white hover:bg-neutral-800 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#D4AF37] text-[#070709] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase hover:bg-[#E6C35A] transition-colors disabled:opacity-40 cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 <span>Retry All Failed</span>
@@ -595,12 +595,12 @@ export default function ImageUploader({
             {uploadQueue.map((task) => (
               <li
                 key={task.id}
-                className="border border-neutral-700 bg-black p-2.5 flex items-start gap-3"
+                className="border border-[#2F2F3A] bg-[#111115] p-2.5 flex items-start gap-3"
               >
                 <img
                   src={task.previewUrl}
                   alt={task.fileName}
-                  className="h-12 w-10 border border-neutral-800 object-cover shrink-0 bg-neutral-900"
+                  className="h-12 w-10 border border-[#2F2F3A] object-cover shrink-0 bg-[#18181F]"
                 />
 
                 <div className="flex-1 min-w-0 space-y-1">
@@ -615,11 +615,11 @@ export default function ImageUploader({
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px] text-neutral-300">
                         <span>Uploading...</span>
-                        <span className="font-mono">{task.progress}%</span>
+                        <span className="font-mono text-[#D4AF37]">{task.progress}%</span>
                       </div>
-                      <div className="h-1.5 w-full bg-neutral-200">
+                      <div className="h-1.5 w-full bg-[#272730]">
                         <div
-                          className="h-full bg-black transition-all"
+                          className="h-full bg-[#D4AF37] transition-all"
                           style={{ width: `${task.progress}%` }}
                         />
                       </div>
@@ -627,7 +627,7 @@ export default function ImageUploader({
                   ) : task.status === 'queued' ? (
                     <p className="text-[11px] text-neutral-400">Queued...</p>
                   ) : (
-                    <div className="flex items-start gap-1.5 text-[11px] text-white">
+                    <div className="flex items-start gap-1.5 text-[11px] text-red-300">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{task.error}</span>
                     </div>
@@ -640,7 +640,7 @@ export default function ImageUploader({
                       type="button"
                       disabled={disabled || isUploading}
                       onClick={() => handleRetryTask(task.id)}
-                      className="inline-flex items-center gap-1 border border-black bg-black px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] uppercase text-white hover:bg-neutral-900 disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1 border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] uppercase text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#070709] transition-colors disabled:opacity-40 cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" aria-hidden="true" />
                       <span>Retry</span>
@@ -655,7 +655,7 @@ export default function ImageUploader({
                         ? `Cancel upload for ${task.fileName}`
                         : `Dismiss ${task.fileName}`
                     }
-                    className="inline-flex h-7 w-7 items-center justify-center border border-neutral-700 bg-black text-white hover:border-black cursor-pointer"
+                    className="inline-flex h-7 w-7 items-center justify-center border border-[#383846] bg-[#18181F] text-white hover:border-white transition-colors cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -667,7 +667,7 @@ export default function ImageUploader({
       ) : null}
 
       {uploadError || error ? (
-        <div role="alert" className="border border-black bg-neutral-900 p-3 text-xs text-white">
+        <div role="alert" className="border border-red-500/60 bg-red-950/40 p-3 text-xs text-red-200">
           {uploadError || error}
         </div>
       ) : null}
@@ -680,31 +680,31 @@ export default function ImageUploader({
             return (
               <div
                 key={img.imageId}
-                className={`border bg-black flex flex-col ${
-                  img.isPrimary ? 'border-2 border-black' : 'border-neutral-800'
+                className={`border bg-[#111115] flex flex-col ${
+                  img.isPrimary ? 'border-2 border-[#D4AF37]' : 'border-[#272730]'
                 }`}
               >
-                <div className="relative aspect-[3/4] bg-neutral-900 overflow-hidden">
+                <div className="relative aspect-[3/4] bg-[#18181F] overflow-hidden">
                   <img
                     src={imgSrc}
                     alt={img.altText || `${colorName} view ${index + 1}`}
                     className="h-full w-full object-cover"
                   />
                   {img.isPrimary ? (
-                    <span className="absolute top-2 left-2 bg-black text-white px-2 py-0.5 text-[10px] font-medium tracking-[0.14em] uppercase">
+                    <span className="absolute top-2 left-2 bg-[#D4AF37] text-[#070709] px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase">
                       Primary
                     </span>
                   ) : null}
                 </div>
 
-                <div className="p-2 border-t border-neutral-800 space-y-2 bg-black">
+                <div className="p-2 border-t border-[#272730] space-y-2 bg-[#111115]">
                   <input
                     type="text"
                     value={img.altText || ''}
                     onChange={(e) => handleAltChange(img.imageId, e.target.value)}
                     placeholder="Alt text (e.g. Front View)"
                     aria-label={`Alt text for ${colorName} image ${index + 1}`}
-                    className="w-full min-h-8 border border-neutral-700 px-2 text-[11px] text-white placeholder:text-neutral-400"
+                    className="w-full min-h-8 border border-[#2F2F3A] bg-[#18181F] px-2 text-[11px] text-white placeholder:text-neutral-500 focus:border-[#D4AF37]"
                   />
 
                   <div className="flex flex-wrap items-center justify-between gap-1">
@@ -713,7 +713,7 @@ export default function ImageUploader({
                       disabled={disabled || isUploading || isBusy || img.isPrimary}
                       onClick={() => handleSetPrimary(img.imageId)}
                       title="Set as primary image"
-                      className="inline-flex items-center gap-1 px-2 py-1 text-[10px] tracking-[0.12em] uppercase border border-neutral-700 text-white hover:border-black disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-1 text-[10px] tracking-[0.12em] uppercase border border-[#383846] bg-[#18181F] text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors disabled:opacity-40 cursor-pointer"
                     >
                       <Star className="h-3 w-3" aria-hidden="true" />
                       <span>{img.isPrimary ? 'Main' : 'Primary'}</span>
@@ -726,7 +726,7 @@ export default function ImageUploader({
                         onClick={() => handleTriggerReplace(img.imageId)}
                         title="Replace image with file"
                         aria-label={`Replace ${colorName} image ${index + 1}`}
-                        className="inline-flex h-7 w-7 items-center justify-center border border-neutral-700 text-white hover:border-black disabled:opacity-40 cursor-pointer"
+                        className="inline-flex h-7 w-7 items-center justify-center border border-[#383846] bg-[#18181F] text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors disabled:opacity-40 cursor-pointer"
                       >
                         <RefreshCw className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -737,7 +737,7 @@ export default function ImageUploader({
                         onClick={() => handleDeleteImage(img)}
                         title="Delete image"
                         aria-label={`Delete ${colorName} image ${index + 1}`}
-                        className="inline-flex h-7 w-7 items-center justify-center border border-neutral-700 text-white hover:bg-black hover:text-white disabled:opacity-40 cursor-pointer"
+                        className="inline-flex h-7 w-7 items-center justify-center border border-[#383846] bg-[#18181F] text-neutral-300 hover:border-red-400 hover:bg-red-950/50 hover:text-red-200 transition-colors disabled:opacity-40 cursor-pointer"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -749,7 +749,7 @@ export default function ImageUploader({
           })}
         </div>
       ) : (
-        <div className="border border-dashed border-neutral-400 bg-neutral-900 p-4 text-center text-xs text-neutral-400">
+        <div className="border border-dashed border-[#383846] bg-[#18181F] p-4 text-center text-xs text-neutral-400">
           No photos added for {colorName} yet. Upload files or paste an image URL above.
         </div>
       )}

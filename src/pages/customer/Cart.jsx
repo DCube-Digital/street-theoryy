@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Minus, Plus, Shirt, ShoppingBag, Trash2 } from 'lucide-react';
 import Footer from '../../components/common/Footer';
 import Header from '../../components/common/Header';
-import LoadingScreen from '../../components/common/LoadingScreen';
 import CartItemErrorBoundary from '../../components/common/CartItemErrorBoundary';
 import { STORE_INFO } from '../../config/store';
 import { useCart } from '../../context/CartContext';
@@ -82,30 +81,36 @@ export default function Cart() {
   };
 
   if (loading) {
-    return <LoadingScreen message="Loading your shopping cart..." tone="light" />;
+    return (
+      <div className="min-h-dvh bg-canvas text-ink flex flex-col">
+        <Header />
+        <main id="storefront" tabIndex={-1} className="flex-1 bg-canvas" aria-busy="true" />
+        <Footer />
+      </div>
+    );
   }
 
   return (
     <div className="min-h-dvh bg-canvas text-ink flex flex-col">
       <Header />
 
-      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 py-10 space-y-8">
-        <div className="border-b border-line pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <p className="text-[11px] tracking-[0.22em] uppercase text-ink-muted">
+      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+        <div className="border-b border-line pb-5 sm:pb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-1.5 sm:space-y-2">
+            <p className="text-[11px] tracking-[0.22em] uppercase text-[#D4AF37]">
               Bag &amp; Review
             </p>
-            <h1 className="text-3xl sm:text-4xl font-light tracking-[0.08em] uppercase text-ink">
+            <h1 className="text-2xl sm:text-4xl font-light tracking-[0.08em] uppercase text-ink">
               Shopping Cart
             </h1>
           </div>
-          <p className="text-xs tracking-[0.14em] uppercase text-ink-muted">
+          <p className="text-xs tracking-[0.14em] uppercase text-[#D4AF37]">
             {totalQuantity} {totalQuantity === 1 ? 'Item' : 'Items'}
           </p>
         </div>
 
         {cartError ? (
-          <div role="alert" className="border border-ink bg-surface p-4 text-sm text-ink">
+          <div role="alert" className="border border-red-500/60 bg-red-950/40 p-4 text-sm text-red-100">
             {cartError}
           </div>
         ) : null}
@@ -113,7 +118,7 @@ export default function Cart() {
         {items.length === 0 ? (
           <div className="border border-line bg-surface p-12 text-center space-y-5">
             <ShoppingBag 
-              className="h-10 w-10 mx-auto text-ink-muted stroke-[1.25]" 
+              className="h-10 w-10 mx-auto text-[#D4AF37]/70 stroke-[1.25]" 
               aria-hidden="true"
               role="img"
               aria-label="Empty shopping cart"
@@ -128,7 +133,7 @@ export default function Cart() {
             </div>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 min-h-12 bg-ink text-canvas px-7 text-xs font-medium tracking-[0.18em] uppercase hover:bg-neutral-800 transition-colors"
+              className="inline-flex items-center gap-2 min-h-12 bg-[#D4AF37] text-[#070709] px-7 text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#E6C35A] transition-colors"
             >
               <span>Continue Shopping</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -137,7 +142,7 @@ export default function Cart() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Cart Items List */}
-            <section aria-label="Cart items" className="lg:col-span-8 divide-y divide-line border border-line">
+            <section aria-label="Cart items" className="lg:col-span-8 divide-y divide-line border border-line bg-surface">
               {itemsWithKeys.map((item) => {
                 const itemKey = item.itemKey;
                 const unitPrice = getCartItemUnitPrice(item);
@@ -152,11 +157,11 @@ export default function Cart() {
                     onRemove={() => removeFromCart(itemKey)}
                   >
                     <article
-                      className="p-4 sm:p-6 flex flex-col sm:flex-row gap-4 sm:gap-6 bg-canvas"
+                      className="p-4 sm:p-6 flex items-start gap-3.5 sm:gap-6 bg-surface"
                     >
                     <Link
                       to={detailLink}
-                      className="w-24 sm:w-28 aspect-[3/4] bg-surface border border-line shrink-0 overflow-hidden flex items-center justify-center"
+                      className="w-20 sm:w-28 aspect-[3/4] bg-surface border border-line shrink-0 overflow-hidden flex items-center justify-center"
                     >
                       {item.imageUrl ? (
                         <img
@@ -171,7 +176,7 @@ export default function Cart() {
                       )}
                     </Link>
 
-                    <div className="flex-1 flex flex-col justify-between gap-4">
+                    <div className="flex-1 min-w-0 flex flex-col justify-between gap-3 sm:gap-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="space-y-1">
                           {item.category ? (
@@ -251,7 +256,7 @@ export default function Cart() {
                           disabled={syncing}
                           onClick={() => removeFromCart(itemKey)}
                           aria-label={`Remove ${item.name} from cart`}
-                          className="inline-flex items-center gap-1.5 min-h-10 px-2 text-xs tracking-[0.12em] uppercase text-ink-muted hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                          className="inline-flex items-center gap-1.5 min-h-10 px-2 text-xs tracking-[0.12em] uppercase text-ink-muted hover:text-red-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Remove</span>
@@ -288,14 +293,14 @@ export default function Cart() {
               <div className="space-y-3 pt-2">
                 <Link
                   to="/checkout"
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-12 bg-ink text-canvas px-6 text-xs font-medium tracking-[0.18em] uppercase hover:bg-neutral-800 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-12 bg-[#D4AF37] text-[#070709] px-6 text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#E6C35A] transition-colors"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/shop"
-                  className="w-full inline-flex items-center justify-center min-h-11 border border-ink bg-canvas text-ink px-6 text-xs font-medium tracking-[0.16em] uppercase hover:bg-surface transition-colors"
+                  className="w-full inline-flex items-center justify-center min-h-11 border border-[#383846] bg-[#18181F] text-white px-6 text-xs font-medium tracking-[0.16em] uppercase hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
                 >
                   Continue Shopping
                 </Link>

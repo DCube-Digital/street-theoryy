@@ -44,7 +44,7 @@ export default function Profile() {
     <div className="min-h-dvh bg-canvas text-ink flex flex-col">
       <Header />
 
-      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 py-10 space-y-10">
+      <main id="storefront" tabIndex={-1} className="flex-1 mx-auto w-full max-w-5xl px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/"
@@ -55,11 +55,11 @@ export default function Profile() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Customer Identity & Contact Form */}
-          <section className="lg:col-span-7 border border-line bg-canvas p-6 sm:p-8 space-y-6">
+          <section className="lg:col-span-7 border border-line bg-surface p-4 sm:p-8 space-y-5 sm:space-y-6">
             <div className="space-y-2 border-b border-line pb-5">
-              <p className="text-[11px] tracking-[0.22em] uppercase text-ink-muted">
+              <p className="text-[11px] tracking-[0.22em] uppercase text-[#D4AF37]">
                 Account Settings
               </p>
               <h1 className="text-2xl sm:text-3xl font-light tracking-[0.1em] uppercase text-ink">
@@ -72,7 +72,7 @@ export default function Profile() {
             </div>
 
             <form onSubmit={handleProfileSave} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs border border-line bg-surface p-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs border border-line bg-[#18181F] p-4">
                 <div>
                   <span className="block tracking-[0.16em] uppercase text-ink-muted">Email</span>
                   <span className="mt-1 block text-ink break-all">{userProfile?.email}</span>
@@ -81,8 +81,8 @@ export default function Profile() {
                   <span className="block tracking-[0.16em] uppercase text-ink-muted">
                     Customer ID
                   </span>
-                  <span className="mt-1 inline-flex items-center gap-1.5 font-mono text-ink">
-                    <Lock className="h-3 w-3 text-ink-muted" aria-hidden="true" />
+                  <span className="mt-1 inline-flex items-center gap-1.5 font-mono font-semibold text-[#D4AF37]">
+                    <Lock className="h-3 w-3 text-[#D4AF37]" aria-hidden="true" />
                     {userProfile?.customerId || '—'}
                   </span>
                 </div>
@@ -100,9 +100,9 @@ export default function Profile() {
               {saveError ? (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 border border-ink bg-surface p-3 text-sm text-ink"
+                  className="flex items-start gap-2.5 border border-red-500/60 bg-red-950/40 p-3 text-sm text-red-100"
                 >
-                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                  <AlertCircle className="h-4 w-4 text-red-300 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{saveError}</span>
                 </div>
               ) : null}
@@ -111,7 +111,7 @@ export default function Profile() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex items-start gap-2.5 border border-ink bg-surface p-3 text-sm text-ink"
+                  className="flex items-start gap-2.5 border border-[#D4AF37]/60 bg-[#181610] p-3 text-sm text-[#E6C35A]"
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{saveMessage}</span>
@@ -137,7 +137,7 @@ export default function Profile() {
                     setDraftName(e.target.value);
                     setSaveMessage('');
                   }}
-                  className="w-full min-h-11 border border-line bg-canvas px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink"
+                  className="w-full min-h-11 border border-[#2F2F3A] bg-[#18181F] px-3.5 text-sm text-ink placeholder:text-neutral-500 focus:border-[#D4AF37]"
                 />
               </div>
 
@@ -160,14 +160,14 @@ export default function Profile() {
                     setSaveMessage('');
                   }}
                   placeholder="9876543210"
-                  className="w-full min-h-11 border border-line bg-canvas px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink"
+                  className="w-full min-h-11 border border-[#2F2F3A] bg-[#18181F] px-3.5 text-sm text-ink placeholder:text-neutral-500 focus:border-[#D4AF37]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={saving}
-                className="min-h-12 bg-ink text-canvas px-6 text-xs font-medium tracking-[0.18em] uppercase hover:bg-neutral-800 disabled:opacity-50 cursor-pointer transition-colors"
+                className="min-h-12 bg-[#D4AF37] text-[#070709] px-6 text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#E6C35A] disabled:opacity-50 cursor-pointer transition-colors"
               >
                 {saving ? 'Saving Profile...' : 'Save Changes'}
               </button>
@@ -178,7 +178,7 @@ export default function Profile() {
           <aside className="lg:col-span-5 border border-line bg-surface p-6 sm:p-7 space-y-4">
             <div className="flex items-center justify-between border-b border-line pb-4">
               <h2 className="text-xs font-semibold tracking-[0.16em] uppercase text-ink flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                 <span>Saved Delivery Address</span>
               </h2>
             </div>
@@ -205,7 +205,7 @@ export default function Profile() {
             <div className="pt-2">
               <Link
                 to="/checkout"
-                className="inline-flex items-center min-h-10 border border-ink bg-canvas px-4 text-xs font-medium tracking-[0.14em] uppercase text-ink hover:bg-ink hover:text-canvas transition-colors"
+                className="inline-flex items-center min-h-10 border border-[#383846] bg-[#18181F] px-4 text-xs font-medium tracking-[0.14em] uppercase text-ink hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
               >
                 {savedAddress ? 'Update at Checkout' : 'Add Address at Checkout'}
               </Link>

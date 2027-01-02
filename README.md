@@ -26,8 +26,7 @@ street-theoryy/
     │   └── common/
     │       ├── BrandWordmark.jsx
     │       ├── FirebaseConfigNotice.jsx
-    │       ├── Header.jsx
-    │       └── LoadingScreen.jsx
+    │       └── Header.jsx
     ├── config/
     │   └── firebase.js
     ├── context/

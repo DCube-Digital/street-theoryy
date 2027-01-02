@@ -1,10 +1,9 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import LoadingScreen from '../components/common/LoadingScreen';
 import { useAuth } from '../context/AuthContext';
 
 /**
  * Protects all `/admin/*` routes.
- * - While auth or role verification is in progress: shows LoadingScreen.
+ * - While auth or role verification is in progress: holds steady on dark canvas without splash animation.
  * - Unauthenticated visitors: redirected to `/admin/login`.
  * - Non-admin authenticated users (Customers): denied and redirected to `/`.
  * - Verified active Admins: granted access.
@@ -14,7 +13,7 @@ export default function AdminRoute({ children }) {
   const location = useLocation();
 
   if (loading) {
-    return <LoadingScreen message="Verifying administrator authorization..." tone="light" />;
+    return <div className="min-h-dvh bg-[#070709]" aria-busy="true" />;
   }
 
   if (!isAuthenticated) {

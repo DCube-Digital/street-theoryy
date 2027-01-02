@@ -19,6 +19,10 @@ import {
 } from '../../services/orderService';
 import { getReadableFirebaseError } from '../../utils/firebaseErrors';
 import { formatCurrency, formatTimestamp } from '../../utils/formatters';
+import {
+  getOrderStatusTheme,
+  getPaymentStatusBadgeClass,
+} from '../../utils/orderStatusStyles';
 import OrderTrackingTimeline from './OrderTrackingTimeline';
 
 const ORDERS_PER_PAGE = 5;
@@ -75,12 +79,12 @@ function CustomerOrderDetailsDialog({ order, onClose }) {
       closedby="any"
       aria-labelledby={titleId}
       onClose={handleClose}
-      className="border border-ink bg-canvas text-ink shadow-2xl"
+      className="border border-[#D4AF37]/40 bg-surface text-ink shadow-2xl"
     >
       <div className="p-6 sm:p-8 space-y-6">
         <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
           <div className="space-y-1">
-            <p className="text-[11px] font-mono text-ink-muted">
+            <p className="text-[11px] font-mono text-[#D4AF37]">
               Order ID: {order.orderId} · Placed on {formatTimestamp(order.createdAt)}
             </p>
             <h1 id={titleId} className="text-xl sm:text-2xl font-light tracking-[0.08em] uppercase text-ink">
@@ -92,7 +96,7 @@ function CustomerOrderDetailsDialog({ order, onClose }) {
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close order details"
-            className="inline-flex h-10 w-10 items-center justify-center border border-line text-ink hover:border-ink cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center border border-[#383846] bg-[#18181F] text-ink hover:border-white transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -100,13 +104,17 @@ function CustomerOrderDetailsDialog({ order, onClose }) {
 
         {/* Status Summary Bar */}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="border border-ink bg-ink text-canvas px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase">
+          <span
+            className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase ${getOrderStatusTheme(order.orderStatus).badgeClass}`}
+          >
             Order: {order.statusLabel}
           </span>
-          <span className="border border-ink bg-surface px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase text-ink">
+          <span
+            className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase ${getPaymentStatusBadgeClass(order.paymentStatus)}`}
+          >
             Payment: {order.paymentStatus}
           </span>
-          <span className="border border-line px-3 py-1 text-[11px] tracking-[0.12em] uppercase text-ink-muted">
+          <span className="border border-line bg-[#18181F] px-3 py-1 text-[11px] tracking-[0.12em] uppercase text-ink-muted">
             {order.paymentMethod}
           </span>
         </div>
@@ -199,7 +207,7 @@ function CustomerOrderDetailsDialog({ order, onClose }) {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-11 bg-ink text-canvas px-5 text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-800 transition-colors"
+            className="inline-flex items-center gap-2 min-h-11 bg-[#D4AF37] text-[#070709] px-5 text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E6C35A] transition-colors"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Open WhatsApp Summary</span>
@@ -209,7 +217,7 @@ function CustomerOrderDetailsDialog({ order, onClose }) {
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="min-h-11 border border-ink bg-canvas px-5 text-xs font-medium tracking-[0.16em] uppercase text-ink hover:bg-surface cursor-pointer"
+            className="min-h-11 border border-[#383846] bg-[#18181F] px-5 text-xs font-medium tracking-[0.16em] uppercase text-ink hover:border-white transition-colors cursor-pointer"
           >
             Close
           </button>
@@ -280,7 +288,7 @@ export default function CustomerOrdersSection({ id = 'my-orders', compactHeading
     <section id={id} className="space-y-6">
       <div className="border-b border-line pb-5 flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-[11px] tracking-[0.22em] uppercase text-ink-muted">
+          <p className="text-[11px] tracking-[0.22em] uppercase text-[#D4AF37]">
             Real-Time Order Tracking
           </p>
           {compactHeading ? (
@@ -293,28 +301,21 @@ export default function CustomerOrdersSection({ id = 'my-orders', compactHeading
             </h1>
           )}
         </div>
-        <p className="text-xs tracking-[0.14em] uppercase text-ink-muted">
+        <p className="text-xs tracking-[0.14em] uppercase text-[#D4AF37]">
           {loading ? 'Syncing...' : `${orders.length} ${orders.length === 1 ? 'Order' : 'Orders'}`}
         </p>
       </div>
 
       {error ? (
-        <div role="alert" className="flex items-start gap-2.5 border border-ink bg-surface p-4 text-sm text-ink">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+        <div role="alert" className="flex items-start gap-2.5 border border-red-500/60 bg-red-950/40 p-4 text-sm text-red-100">
+          <AlertCircle className="h-4 w-4 text-red-300 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{error}</span>
         </div>
       ) : loading ? (
-        <div className="space-y-4" aria-label="Loading orders">
-          {[1, 2].map((n) => (
-            <div key={n} className="border border-line bg-surface p-6 animate-pulse space-y-4">
-              <div className="h-4 w-40 bg-line" />
-              <div className="h-14 w-full bg-canvas" />
-            </div>
-          ))}
-        </div>
+        <div className="min-h-40" aria-busy="true" aria-label="Loading orders" />
       ) : orders.length === 0 ? (
         <div className="border border-line bg-surface p-10 sm:p-12 text-center space-y-4">
-          <Package className="h-10 w-10 mx-auto text-ink-muted stroke-[1.25]" aria-hidden="true" />
+          <Package className="h-10 w-10 mx-auto text-[#D4AF37]/70 stroke-[1.25]" aria-hidden="true" />
           <h3 className="text-lg font-medium tracking-[0.12em] uppercase text-ink">
             No Orders Yet
           </h3>
@@ -323,7 +324,7 @@ export default function CustomerOrdersSection({ id = 'my-orders', compactHeading
           </p>
           <Link
             to="/shop"
-            className="inline-flex items-center min-h-11 bg-ink text-canvas px-6 text-xs font-medium tracking-[0.16em] uppercase hover:bg-neutral-800"
+            className="inline-flex items-center min-h-11 bg-[#D4AF37] text-[#070709] px-6 text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#E6C35A] transition-colors"
           >
             Start Shopping
           </Link>
@@ -338,11 +339,11 @@ export default function CustomerOrdersSection({ id = 'my-orders', compactHeading
               return (
                 <article
                   key={order.orderId}
-                  className="border border-line bg-canvas p-5 sm:p-6 space-y-4 hover:border-ink transition-colors"
+                  className="border border-line bg-surface p-5 sm:p-6 space-y-4 hover:border-[#D4AF37]/60 transition-colors"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
                     <div className="space-y-0.5">
-                      <p className="text-xs font-mono font-semibold text-ink">
+                      <p className="text-xs font-mono font-semibold text-[#D4AF37]">
                         {order.orderId}
                       </p>
                       <p className="text-xs text-ink-muted">
@@ -351,10 +352,14 @@ export default function CustomerOrdersSection({ id = 'my-orders', compactHeading
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="border border-ink bg-ink text-canvas px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase">
+                      <span
+                        className={`border px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase ${getOrderStatusTheme(order.orderStatus).badgeClass}`}
+                      >
                         Order: {order.statusLabel}
                       </span>
-                      <span className="border border-ink bg-surface px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-ink">
+                      <span
+                        className={`border px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] uppercase ${getPaymentStatusBadgeClass(order.paymentStatus)}`}
+                      >
                         Payment: {order.paymentStatus}
                       </span>
                     </div>
@@ -362,7 +367,7 @@ export default function CustomerOrdersSection({ id = 'my-orders', compactHeading
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-4 min-w-0">
-                      <div className="h-16 w-12 border border-line bg-surface shrink-0 overflow-hidden flex items-center justify-center">
+                      <div className="h-16 w-12 border border-line bg-[#18181F] shrink-0 overflow-hidden flex items-center justify-center">
                         {firstProduct?.productImage ? (
                           <img
                             src={firstProduct.productImage}
@@ -400,7 +405,7 @@ export default function CustomerOrdersSection({ id = 'my-orders', compactHeading
                       <button
                         type="button"
                         onClick={() => setSelectedOrderId(order.orderId)}
-                        className="inline-flex items-center gap-2 min-h-11 border border-ink bg-canvas px-4 text-xs font-medium tracking-[0.14em] uppercase text-ink hover:bg-ink hover:text-canvas transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 min-h-11 border border-[#383846] bg-[#18181F] px-4 text-xs font-medium tracking-[0.14em] uppercase text-ink hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors cursor-pointer"
                       >
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>View Details</span>
